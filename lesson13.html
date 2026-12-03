@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 13 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 13 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L13 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L13";
+const LESSON_NUM = 13;
+const QUESTIONS = [
+{"q": "For items 1-8, find a SYNONYM for each bold word. Patrick is oblivious to danger.", "o": ["reckless", "unaware", "accustomed", "drawn"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. We are rapidly depleting our oil resources.", "o": ["renewing", "converting", "consuming", "exploiting"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The Galvez family adapted to the hotter climate.", "o": ["immigrated", "protested", "submitted", "adjusted"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Mr. Lyons has a hesitant gait.", "o": ["manner", "commitment", "walk", "speech"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. This computer is outmoded.", "o": ["fast", "out-of-date", "sluggish", "extravagant"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The exhibit shows the beavers' habitat.", "o": ["environment", "appearance", "practices", "life"], "a": 0},
+{"q": "For items 1-8, find a SYNONYM for each bold word. How will they transport the statue?", "o": ["raise", "move", "construct", "carve"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. There was a glaring error in the problem.", "o": ["deliberate", "obscure", "upsetting", "obvious"], "a": 3},
+{"q": "For items 9-15, find an ANTONYM for each bold word. Just the thought of the hike filled me with fatigue.", "o": ["boredom", "reluctance", "energy", "pleasure"], "a": 2},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The Khans are a prominent family.", "o": ["frugal", "unknown", "grudging", "wealthy"], "a": 1},
+{"q": "For items 9-15, find an ANTONYM for each bold word. Firefighters go through rigorous training.", "o": ["easy", "brief", "mental", "fanciful"], "a": 0},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The two girls glared at one another.", "o": ["nodded", "peeked", "frowned", "grinned"], "a": 3},
+{"q": "For items 9-15, find an ANTONYM for each bold word. This play is an adaptation.", "o": ["failure", "original", "translation", "sensation"], "a": 1},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The hot winds seared the plains.", "o": ["dried", "stilled", "soaked", "battered"], "a": 2},
+{"q": "For items 9-15, find an ANTONYM for each bold word. A five-day concert did not quench David's thirst for music.", "o": ["extinguish", "decrease", "conquer", "revive"], "a": 3},
+{"q": "What might produce oblivion?", "o": ["a hit song", "a cloud passing over the sun", "sleep", "a stalled car in the road"], "a": 2},
+{"q": "To do something with rigor is to do it", "o": ["in a straightforward way.", "painstakingly.", "cautiously.", "strictly."], "a": 3},
+{"q": "Which of these is glaring?", "o": ["a muddy lawn", "sun shining on ice", "a dim, faraway star", "a messy desktop"], "a": 1},
+{"q": "The curved handlebars are the bike's most prominent feature. Prominent means", "o": ["easily seen.", "expensive.", "popular.", "requested."], "a": 0},
+{"q": "Aaron got a glare from Melissa when he", "o": ["congratulated her on her test score.", "took her to a party.", "lent her his pen.", "nearly knocked her over."], "a": 3},
+{"q": "To be efficient at work is to", "o": ["chat a lot with your coworkers.", "show up on time every day.", "take charge of a meeting.", "do your job without wasting time."], "a": 3},
+{"q": "What might fatigue someone?", "o": ["treating a wound", "digging up ground for a garden", "ordering from a large menu", "paying an overdue bill"], "a": 1},
+{"q": "To sear a pork chop is to", "o": ["boil it.", "bake it in the oven.", "chop it up into chunks.", "quickly burn both sides."], "a": 3},
+{"q": "When might someone encounter rigors?", "o": ["during an art class", "while putting together a jigsaw puzzle", "while exploring the South Pole", "during a visit to a museum"], "a": 2},
+{"q": "When you arrange for the transport of something, you arrange its", "o": ["repair.", "preparation to serve a different purpose.", "change into an entirely new form.", "move from one place to another."], "a": 3},
+{"q": "Which of the following best describes a glare?", "o": ["a blinking light", "a twinkle", "a shrouded light", "a harsh, brilliant light"], "a": 3},
+{"q": "Which of the following can be seen wending?", "o": ["a meadow", "a river", "a small town", "a vending machine"], "a": 1},
+{"q": "Victor's adaptation to the new culture was quick. This means that he", "o": ["soon came to dislike it.", "quickly understood it.", "quickly got used to living in it.", "soon changed it to meet his needs."], "a": 2},
+{"q": "Which of the following is prominent?", "o": ["a popular book", "a storm coming your way", "a strong commitment", "the only tall building in town"], "a": 3},
+{"q": "The best protection against something that glares is", "o": ["an alarm.", "dark sunglasses.", "rubber boots.", "a long stick."], "a": 1},
+{"q": "Their music lessons were rigorous. Rigorous means", "o": ["beneficial.", "constant.", "thorough.", "unique."], "a": 2},
+{"q": "How could someone adapt a bike for a child?", "o": ["by sending it through a shipping company", "by giving it as a birthday gift", "by lowering the seat", "by buying it used"], "a": 2},
+{"q": "What would best quench your thirst?", "o": ["cold water", "hot chocolate", "a salty pretzel", "a slice of watermelon"], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
