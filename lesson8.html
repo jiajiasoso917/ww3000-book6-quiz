@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 8 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 8 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L8 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L8";
+const LESSON_NUM = 8;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. Kelsey was ecstatic when she heard the news.", "o": ["depressed", "worried", "jubilant", "stunned"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The expedition took them to Africa and Asia.", "o": ["journey", "airplane", "boat", "guide"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The remote control is in a convenient spot.", "o": ["useless", "forgotten", "permanent", "handy"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. A skirmish was underway in the rats' cage.", "o": ["squall", "feast", "fight", "chase"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. It didn't take long for her to retrieve her bracelet.", "o": ["design", "recover", "purchase", "return"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Ahead of us lay the grizzly bears' territory.", "o": ["relatives", "threats", "trails", "terrain"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Summer seemed to linger later this year.", "o": ["appear", "flee", "shrink", "resume"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Devin was an inept painter.", "o": ["careless", "old-fashioned", "deft", "dull"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The captive bird refused to sing.", "o": ["well-fed", "healthy", "happy", "liberated"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Victoria's advice was invaluable.", "o": ["useless", "helpful", "wrong", "foolish"], "a": 0},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Ladybugs are beneficial in gardens.", "o": ["uncommon", "harmful", "popular", "helpful"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The professor interpreted the formula for the class.", "o": ["spoke", "revised", "obscured", "explained"], "a": 2},
+{"q": "Ms. Bates interpreted the speech for the audience. Interpreted means", "o": ["gave the speech in another language.", "read the speech word for word.", "presented a summary of the speech.", "handed out copies of the speech."], "a": 0},
+{"q": "Who is most likely to accompany a violinist?", "o": ["a theater manager", "a family member", "a piano player", "a member of the audience"], "a": 2},
+{"q": "A supplement to a dictionary is most likely to", "o": ["be an all-new edition.", "contain more words than the original.", "explain how to use the dictionary.", "contain words left out of the original."], "a": 3},
+{"q": "Captive is to prison as", "o": ["ring is to jewel box.", "guard is to jail.", "cage is to pen.", "dictator is to country."], "a": 0},
+{"q": "What would be a convenience in an apartment?", "o": ["the apartment manager", "a washing machine", "noisy neighbors", "carpet"], "a": 1},
+{"q": "The catnip put Snowball in a state of ecstasy. Ecstasy means", "o": ["unconsciousness.", "sickness.", "extreme happiness.", "confusion."], "a": 2},
+{"q": "The expedition assembled in Cairo. Expedition means", "o": ["a collection of supplies for a journey.", "transportation for a long trip.", "a site where travelers camp.", "a group of explorers or soldiers."], "a": 3},
+{"q": "Which of the following would be called an expanse?", "o": ["a flower garden", "a drought", "the surface of the ocean", "a skyscraper"], "a": 2},
+{"q": "An inept compliment is likely to", "o": ["thrill the person getting the compliment.", "embarrass the person getting the compliment.", "be written rather than spoken.", "be very imaginative."], "a": 1},
+{"q": "A traveler might be accompanied by", "o": ["a friend.", "a travel agency.", "a hotel.", "his or her workplace."], "a": 0},
+{"q": "Alyssa supplemented her dinner with", "o": ["a good book.", "a bedtime snack.", "a short nap.", "cleaning up the kitchen."], "a": 1},
+{"q": "Someone in captivity is most likely to dream of", "o": ["earning more money.", "doing heroic deeds.", "making new friends.", "being set free."], "a": 3},
+{"q": "I couldn't interpret his expression. Interpret means", "o": ["figure out the meaning of.", "bear to look at.", "forget.", "mimic exactly."], "a": 0},
+{"q": "The chimp was trained to retrieve a ball. The chimp would", "o": ["throw the ball at a basketball hoop.", "make a sign for the word ball.", "bring back the ball you had just thrown.", "hide the ball under a piece of furniture."], "a": 2},
+{"q": "The cats skirmished and then ran. Skirmished means", "o": ["ate quickly.", "jumped outside.", "jumped up.", "had a short fight."], "a": 3},
+{"q": "When Alaska was a territory and not a state, it was", "o": ["an independent country.", "governed by the United States.", "able to elect its own president.", "part of the state of Washington."], "a": 1},
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
