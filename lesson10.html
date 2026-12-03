@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 10 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 10 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L10 &nbsp;·&nbsp; Questions: 35 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L10";
+const LESSON_NUM = 10;
+const QUESTIONS = [
+{"q": "For items 1-8, find a SYNONYM for each bold word. Amber gave a brief summary of the plot.", "o": ["thorough", "short", "painstaking", "confusing"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Closing off the street was an error.", "o": ["necessity", "requirement", "mistake", "failure"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Sean griped for the first two days of camp.", "o": ["sulked", "boasted", "sneered", "complained"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The medicine effected a cure.", "o": ["defeated", "thwarted", "prevented", "produced"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. She has a knack for making jewelry.", "o": ["education", "teacher", "talent", "class"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. They ate a leisurely dinner.", "o": ["delicious", "relaxed", "light", "formal"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Convenience was a factor in making the decision.", "o": ["limit", "issue", "strength", "hurdle"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. There was a fad for wearing old felt hats.", "o": ["club", "place", "get-together", "trend"], "a": 3},
+{"q": "For items 9-16, find an ANTONYM for each bold word. A brisk walk on the beach will do you good.", "o": ["noisy", "warm", "unhurried", "short"], "a": 2},
+{"q": "For items 9-16, find an ANTONYM for each bold word. The firm is bankrupt.", "o": ["prosperous", "failing", "well-known", "notable"], "a": 0},
+{"q": "For items 9-16, find an ANTONYM for each bold word. The companies competed to get the contract.", "o": ["skirmished", "debated", "cooperated", "bid"], "a": 2},
+{"q": "For items 9-16, find an ANTONYM for each bold word. The solution is complicated.", "o": ["difficult", "undiscovered", "worthless", "simple"], "a": 3},
+{"q": "For items 9-16, find an ANTONYM for each bold word. The author has a unique point of view.", "o": ["strange", "common", "sensible", "exasperating"], "a": 1},
+{"q": "For items 9-16, find an ANTONYM for each bold word. We have been anticipating our vacation.", "o": ["dreading", "enjoying", "wasting", "shortening"], "a": 0},
+{"q": "For items 9-16, find an ANTONYM for each bold word. Planting in raised beds is an effective way to garden.", "o": ["unknown", "ordinary", "unproductive", "exhausting"], "a": 2},
+{"q": "For items 9-16, find an ANTONYM for each bold word. Their conclusion was erroneous.", "o": ["absurd", "stupid", "simple", "correct"], "a": 3},
+{"q": "Budget is to time as", "o": ["work is to money.", "conserve is to energy.", "bungle is to mistake.", "consume is to gorge."], "a": 1},
+{"q": "The captain briefed the soldiers. This means that he", "o": ["gave them orders.", "took them to court.", "questioned them.", "criticized them."], "a": 0},
+{"q": "The law is not yet effective. This means that it", "o": ["has not been proposed.", "is too weak to be useful.", "is frequently disobeyed.", "is not yet being enforced."], "a": 3},
+{"q": "The old king was bankrupt of morals. This means that he", "o": ["had done too many moral acts.", "no longer noticed what others did.", "had no morals left.", "had nothing left to say on the subject."], "a": 2},
+{"q": "A competition ends when", "o": ["it runs out of money.", "someone wins.", "everyone goes home.", "everyone loses interest."], "a": 1},
+{"q": "High rents gripe local citizens. Gripe means", "o": ["separate.", "inflict.", "irritate.", "enrich."], "a": 2},
+{"q": "Which of the following is likely to be brisk?", "o": ["a heavy coat", "a plate of pancakes", "a pet parrot", "an autumn wind"], "a": 3},
+{"q": "A lawyer's brief is similar to", "o": ["a summary.", "a taunt.", "a challenge.", "an extract."], "a": 0},
+{"q": "Anticipating rain, she took an umbrella. This means that she", "o": ["was eagerly looking forward to rain.", "disliked rain.", "expected rain and prepared for it.", "always knew when it was going to rain."], "a": 2},
+{"q": "The effects of the storm were still unknown. Effects are", "o": ["the main features of something.", "the expanses it covered.", "important details.", "results."], "a": 3},
+{"q": "Allison erred in leaving the door unlocked. Erred means", "o": ["made a mistake.", "was forgetful.", "did great damage.", "betrayed someone's trust."], "a": 0},
+{"q": "Competitor is to race as", "o": ["actor is to performance.", "cook is to dishes.", "sailor is to captain.", "optimist is to trouble."], "a": 0},
+{"q": "Sticking to a budget should", "o": ["keep you from getting lost.", "protect you from extravagance.", "present obstacles.", "encourage frivolous ideas."], "a": 1},
+{"q": "What might cause someone to have a gripe?", "o": ["the arrival of a new movie in the theater", "clouds floating in the air", "a new car that breaks down", "frequent exercise"], "a": 2},
+{"q": "To complicate a problem is to", "o": ["analyze it.", "take it apart.", "overcome it.", "make it more confusing."], "a": 3},
+{"q": "Victoria wrote an effective letter to the editor. The letter", "o": ["made a strong, positive impression.", "was very aggressive.", "showed her exasperation.", "identified many problems."], "a": 0},
+{"q": "What could bankrupt a person?", "o": ["running on an icy sidewalk", "watching too much television", "spending money carelessly", "eating unhealthy foods"], "a": 2},
+{"q": "Nathan sees everything in terms of competition. It is important to him", "o": ["to stay involved in sports.", "spend a lot of time with others.", "watch a lot of sports on television.", "to win."], "a": 3},
+{"q": "What is a typical way to spend leisure time?", "o": ["working overtime", "relaxing with a good book", "making photocopies", "returning phone calls"], "a": 1},
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
