@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 9 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 9 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L9 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L9";
+const LESSON_NUM = 9;
+const QUESTIONS = [
+{"q": "For items 1-7, find a SYNONYM for each bold word. Molasses may be a substitute for brown sugar.", "o": ["supplement", "resource", "replacement", "term"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The world's rainforests are diminishing.", "o": ["expanding", "shrinking", "deteriorating", "withering"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Some chemicals contaminate water.", "o": ["pollute", "dye", "filter", "disinfect"], "a": 0},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The tundra sustains a limited variety of wildlife.", "o": ["welcomes", "encloses", "shelters", "supports"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The path along the cliffs is perilous.", "o": ["scenic", "dangerous", "windy", "secure"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. We should conserve our wilderness areas.", "o": ["explore", "map", "preserve", "appreciate"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Her exotic vacation plans encouraged extravagance.", "o": ["banking", "saving", "budgeting", "overspending"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The talk show host aggravates the viewers.", "o": ["captivates", "irritates", "ignores", "silences"], "a": 0},
+{"q": "For items 8-13, find an ANTONYM for each bold word. A new grade school is vital.", "o": ["unplanned", "unnecessary", "required", "important"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Hospitals must guard against contamination.", "o": ["knowledge", "carefulness", "emergencies", "cleanliness"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Carlos made drastic changes in his life.", "o": ["unneeded", "foolish", "modest", "dramatic"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Stephanie is resourceful in a crisis.", "o": ["aggressive", "grim", "positive", "helpless"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The dictator continued to accumulate wealth.", "o": ["distribute", "add", "reveal", "praise"], "a": 0},
+{"q": "What would be an aggravation to a mail carrier?", "o": ["post cards", "snarling dogs", "a new mail truck", "a shorter route"], "a": 1},
+{"q": "A vital personality is", "o": ["breathing.", "clever.", "spirited.", "imaginative."], "a": 2},
+{"q": "What could be substituted for a rain hat?", "o": ["an umbrella", "a pair of rain boots", "a rain storm", "windshield wipers"], "a": 0},
+{"q": "If there are impurities in water, it means that the water contains", "o": ["flavorings.", "small amounts of dirt.", "carbonation.", "sugar."], "a": 1},
+{"q": "The necklace was an extravagance. An extravagance is", "o": ["a purchase you can't afford.", "an item that does not meet a basic need.", "an item that is beautifully made.", "an item you have been saving for."], "a": 0},
+{"q": "Peril is involved in pearl diving. Peril means", "o": ["skillfulness.", "bravery.", "danger.", "control."], "a": 2},
+{"q": "The lost hiker drew on all his resources. Resources are", "o": ["savings in the bank.", "water and minerals.", "skills at dealing with problems.", "family and friends."], "a": 2},
+{"q": "A substitute pitcher is someone who is", "o": ["not as good as the regular pitcher.", "filling in for the regular pitcher.", "better than the regular pitcher.", "on the opposite team."], "a": 1},
+{"q": "Perpetual is to time as", "o": ["calendar is to clock.", "day is to minute.", "endless is to space.", "brief is to hour."], "a": 2},
+{"q": "What could aggravate a headache?", "o": ["lying down in the dark", "taking an aspirin", "riding a noisy bus", "closing a window"], "a": 2},
+{"q": "A frugal person is likely to", "o": ["spend money carelessly.", "be a good cook.", "have no friends.", "reuse paper bags."], "a": 3},
+{"q": "Justin sustained a strained back. Sustained means", "o": ["convalesced from.", "suffered from.", "got treatment for.", "caused."], "a": 1},
+{"q": "What could imperil pedestrians?", "o": ["a skateboarder on the sidewalk", "an interesting shop window", "a crosswalk", "a bus stop"], "a": 0},
+{"q": "It was vital that they find shelter. Vital means", "o": ["likely.", "very important.", "impossible.", "certain."], "a": 1},
+{"q": "The aim of energy conservation is to", "o": ["use wilderness resources to create energy.", "force energy suppliers to lower their bills.", "save energy by carefully using it.", "create more energy by different means."], "a": 2},
+{"q": "Rudeness is to aggravation as", "o": ["sleep is to wakefulness.", "laughter is to mirth.", "mischief is to apologies.", "exercise is to exhaustion."], "a": 3},
+{"q": "What would be an extravagant act for the average person?", "o": ["having friends over for dinner", "going out for a pizza", "building a castle", "washing the dishes"], "a": 2},
+{"q": "Which of these is a natural resource?", "o": ["money", "oil", "bread", "sand"], "a": 1},
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
