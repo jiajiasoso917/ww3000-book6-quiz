@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 4 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 4 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L4 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L4";
+const LESSON_NUM = 4;
+const QUESTIONS = [
+{"q": "For items 1-7, find a SYNONYM for each bold word. The waves buffeted the cliff.", "o": ["splashed", "battered", "lapped", "misted"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The meaning of the essay is elusive.", "o": ["deep", "shallow", "clear", "obscure"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Firefighters may jeopardize their lives.", "o": ["insure", "protect", "shorten", "endanger"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The boat was moored to the dock.", "o": ["rowed", "tied", "pulled", "guided"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The ground ropes kept the hot-air balloon stationary.", "o": ["full", "soaring", "still", "expanding"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Mr. Mooney swiveled in his chair.", "o": ["huddled", "revolved", "relaxed", "stirred"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The bank robber eluded the guards.", "o": ["escaped", "surprised", "tricked", "taunted"], "a": 0},
+{"q": "For items 8-12, find an ANTONYM for each bold word. The wind propelled the sailboat.", "o": ["stopped", "pounded", "sank", "catapulted"], "a": 0},
+{"q": "For items 8-12, find an ANTONYM for each bold word. The kite soon plummeted.", "o": ["dipped", "fell", "rose", "deteriorated"], "a": 2},
+{"q": "For items 8-12, find an ANTONYM for each bold word. Some plants are more flammable than others.", "o": ["difficult", "unattractive", "fireproof", "vivid"], "a": 2},
+{"q": "For items 8-12, find an ANTONYM for each bold word. Kelsey did a superb job.", "o": ["methodical", "fast", "painstaking", "poor"], "a": 3},
+{"q": "For items 8-12, find an ANTONYM for each bold word. The economy has been stationary for the last two months.", "o": ["unsatisfactory", "thriving", "unstable", "unchanging"], "a": 2},
+{"q": "What would you find at a buffet?", "o": ["a rocky shoreline", "a long table with a variety of dishes on it", "a menu", "a large staff of waiters"], "a": 1},
+{"q": "Which of the following is a mooring?", "o": ["a dock", "a small boat", "a length of rope", "a sail"], "a": 0},
+{"q": "Pollution is to air as", "o": ["butter is to milk.", "wave is to ocean.", "stain is to garment.", "ice is to water."], "a": 2},
+{"q": "Which of the following might have a swivel?", "o": ["a bird's wing", "a spray bottle", "a trunk", "the stand of a computer screen"], "a": 3},
+{"q": "Which of these things would you be likely to inflate?", "o": ["a magazine", "a baseball", "a tire", "a frog"], "a": 2},
+{"q": "Small mammals attain adulthood quickly. Attain means", "o": ["pass through.", "comprehend.", "reach.", "pursue."], "a": 2},
+{"q": "One kind of buffet is", "o": ["a piece of furniture for displaying dinnerware.", "a strong breeze.", "a collection of recipes.", "a family celebration."], "a": 0},
+{"q": "What pollutes the air?", "o": ["mist", "clouds", "smoke", "blizzards"], "a": 2},
+{"q": "Where might you be if you were aloft?", "o": ["on a sled", "in a plane", "in a fast car", "in a submarine"], "a": 1},
+{"q": "Caution is to jeopardy as", "o": ["information is to knowledge.", "safety is to education.", "memory is to forgetfulness.", "exercise is to poor health."], "a": 3},
+{"q": "Which of the following can hover?", "o": ["a rocket", "a train", "a helicopter", "a tennis ball"], "a": 2},
+{"q": "Panthers are elusive animals. This means that they are", "o": ["aggressive.", "hard to find or spot.", "unstudied.", "night hunters."], "a": 1},
+{"q": "To attain something is to", "o": ["achieve it.", "catch it.", "make good use of it.", "understand it."], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

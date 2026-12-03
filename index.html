@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 1 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 1 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L1 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L1";
+const LESSON_NUM = 1;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. He shows affection for his family.", "o": ["fondness", "tolerance", "annoyance", "dislike"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The speaker's eloquence impressed everyone in the audience.", "o": ["jokes", "skill", "preparation", "topic"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. They contributed to the Red Cross.", "o": ["complained", "pleaded", "turned", "donated"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. There is a new exhibit at the park headquarters.", "o": ["room", "display", "employee", "feature"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Young people often have lofty ideals.", "o": ["impossible", "unrealistic", "unclear", "noble"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Jennie clasped the puppy.", "o": ["calmed", "caught", "held", "claimed"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The architect will unveil the plans for the new park.", "o": ["halt", "explain", "refuse", "conceal"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Poverty means different things in different countries.", "o": ["unkindness", "wealth", "crime", "economics"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Haley has an affectionate nature.", "o": ["quiet", "meek", "cold", "sly"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Dylan is an eloquent speaker.", "o": ["graceful", "forgetful", "intense", "clumsy"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Ms. Allen received an appeal from the resource center.", "o": ["speech", "refusal", "praise", "letter"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The red jacket made her conspicuous.", "o": ["unnoticeable", "uncomfortable", "unattractive", "unsure"], "a": 0},
+{"q": "The lawyer appealed for mercy. Appealed means", "o": ["demanded.", "gave reasons.", "argued against.", "asked."], "a": 3},
+{"q": "Which is most likely to organize an exhibition?", "o": ["a school committee", "a group of paintings", "the museum staff", "a service station"], "a": 2},
+{"q": "Where is a ferry most likely to be found?", "o": ["in a garden", "at a dock", "in a book", "in the wilderness"], "a": 1},
+{"q": "Which of the following contribute to snowy weather?", "o": ["high snow banks", "cold temperatures", "icicles on trees", "closed roads"], "a": 1},
+{"q": "To declare that you believe something is to", "o": ["insist that you don't believe it.", "suggest that you might believe it.", "make known that you believe it.", "lie that you do believe it."], "a": 2},
+{"q": "The speaker's lofty attitude made it clear that", "o": ["she was well informed.", "she was standing on a platform.", "she believed in what she was saying.", "she felt herself superior to her audience."], "a": 3},
+{"q": "When Brian exhibited his knowledge, he", "o": ["showed his knowledge in public.", "made good use of his knowledge.", "doubted his knowledge.", "put on a show in a gallery."], "a": 0},
+{"q": "To be persecuted is to be", "o": ["arrested.", "taken to court.", "treated cruelly.", "chased."], "a": 2},
+{"q": "Which of the following might have a clasp?", "o": ["a safe", "a refrigerator door", "a bracelet", "a scarf"], "a": 2},
+{"q": "An immigrant is someone who", "o": ["is staying in his or her homeland.", "travels often to other countries.", "travels in a wagon train.", "is coming into a new country."], "a": 3},
+{"q": "What do the contributors to a magazine do?", "o": ["review the magazine", "supply stories to be printed in the magazine", "buy copies of the magazine", "sell the magazine in their stores"], "a": 1},
+{"q": "The mayor is most likely to unveil", "o": ["a new park.", "a new law.", "a new statue.", "a new window."], "a": 2},
+{"q": "A pedestal is most likely to hold", "o": ["a small pig.", "a feast.", "a bicycle.", "a vase."], "a": 3},
+{"q": "The committee wrote a declaration of purpose. Declaration means", "o": ["plan.", "public statement.", "description.", "argument for."], "a": 1},
+{"q": "Which is likely to hold the most appeal for a teacher?", "o": ["a relaxed vacation", "a shortage of textbooks", "an extra course to teach", "committee work"], "a": 0},
+{"q": "What could ferry two or three people?", "o": ["an automobile", "a helicopter", "a rowboat", "a buggy"], "a": 2},
+{"q": "Which can be lofty?", "o": ["a bed", "a cabin", "a farm", "mountains"], "a": 3},
+{"q": "The persecution of the family included", "o": ["sending them threatening notes.", "selling them magazine subscriptions.", "walking dogs past their house.", "taking over fresh-baked cookies."], "a": 0},
+{"q": "I laughed at the baby's clasp on my finger. Clasp means", "o": ["ring.", "grip.", "bite.", "tug."], "a": 1},
+{"q": "One way to make a contribution to a charity is to", "o": ["write to it.", "find out what its purpose is.", "send poor people to it.", "volunteer time working for it."], "a": 3},
+{"q": "The book appeals to children. Appeals means", "o": ["bores.", "disgusts.", "interests.", "insults."], "a": 2}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

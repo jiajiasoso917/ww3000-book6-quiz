@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 3 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 3 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L3 &nbsp;·&nbsp; Questions: 24 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L3";
+const LESSON_NUM = 3;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. A horde of people waited outside the auditorium.", "o": ["line", "crowd", "scattering", "circle"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The twins have distinct personalities.", "o": ["different", "strong", "similar", "unusual"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Allison's version of events is incredible.", "o": ["detailed", "believable", "vague", "unbelievable"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. New England was a sanctuary to the Puritans.", "o": ["opportunity", "goal", "dream", "refuge"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Few people inhabit that region.", "o": ["visit", "explore", "occupy", "study"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The book describes the splendor of ancient Rome.", "o": ["decline", "glory", "society", "accomplishments"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Not far from the palace, people lived in squalor.", "o": ["fear", "elegance", "ignorance", "misery"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The village's inhabitants went to market on Saturdays.", "o": ["tourists", "citizens", "shopkeepers", "employees"], "a": 0},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Rain has been abundant these last two years.", "o": ["predictable", "irregular", "scarce", "destructive"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Summer can be humid in the Southeast.", "o": ["rainy", "dry", "cool", "sunny"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Rural areas are shrinking.", "o": ["country", "settled", "fertile", "urban"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Justin had a hectic school schedule.", "o": ["simple", "busy", "stressful", "confusing"], "a": 0},
+{"q": "The rock grazed the bear's shoulder. This means that the rock", "o": ["hit the bear with great force.", "barely scraped the bear as it went past.", "drew blood from the bear.", "sailed over the bear's shoulder without touching."], "a": 1},
+{"q": "The three men crossed unfamiliar terrain. Terrain means", "o": ["a city grid.", "mountain ranges.", "trails.", "regions."], "a": 3},
+{"q": "Which is most likely to have an arid climate?", "o": ["a sea coast", "a northern rainforest", "a desert", "a port town"], "a": 2},
+{"q": "If a country has an abundance of natural resources, it has", "o": ["no resources.", "plenty of resources.", "a shortage of resources.", "unknown resources."], "a": 1},
+{"q": "Which of the following has a distinct smell?", "o": ["fish", "water", "paper", "salt"], "a": 0},
+{"q": "The geese found sanctuary in the park. Sanctuary means", "o": ["food.", "nesting materials.", "rivers and ponds.", "protection."], "a": 3},
+{"q": "Where is an animal most likely to graze?", "o": ["in a dense forest", "in a pasture", "on top of a mountain", "in a barn"], "a": 1},
+{"q": "A region's terrain is its", "o": ["social history.", "government.", "surface features.", "river system."], "a": 2},
+{"q": "Which is most likely to appear squalid?", "o": ["a palace", "an office", "an alleyway", "a library"], "a": 2},
+{"q": "The opera production was splendid. This means that it", "o": ["lasted a long time.", "inspired arguments.", "took place in a huge theater.", "impressed the audience."], "a": 3},
+{"q": "A peninsula is a piece of land almost completely surrounded by", "o": ["mountains.", "water.", "canyons.", "clouds."], "a": 1},
+{"q": "The room most likely to have high humidity is", "o": ["the bathroom.", "the living room.", "the bedroom.", "the dining room."], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 2 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 2 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L2 &nbsp;·&nbsp; Questions: 33 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L2";
+const LESSON_NUM = 2;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. The company president was an arrogant person.", "o": ["rich", "prideful", "essential", "well-known"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Thoughtless people violate the beauty of the wilderness.", "o": ["paint", "praise", "damage", "overlook"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Many cultures have ceremonies to celebrate birthdays.", "o": ["rites", "holidays", "terms", "understandings"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The baseball team gave a triumphant shout.", "o": ["excited", "joyful", "aggressive", "loud"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Integrate what you know with what you are learning.", "o": ["compare", "combine", "analyze", "contrast"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The police detained the suspect.", "o": ["questioned", "identified", "pursued", "held"], "a": 3},
+{"q": "For items 7-11, find an ANTONYM for each bold word. They are vacating their apartment.", "o": ["decorating", "leaving", "occupying", "selling"], "a": 2},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Getting caught shoplifting was a degrading experience.", "o": ["uplifting", "boring", "forgettable", "hilarious"], "a": 0},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Becoming an artist was a supreme goal of his life.", "o": ["previous", "minor", "temporary", "unexamined"], "a": 1},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Chelsea violated her promise.", "o": ["broke", "inflicted", "suspended", "kept"], "a": 3},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Camels seem to have a look of arrogance.", "o": ["cheerfulness", "liveliness", "meekness", "interest"], "a": 2},
+{"q": "The campaign for a new library is underway. Campaign describes", "o": ["the construction of the building.", "the design of the building.", "the election of the director of the library.", "planned efforts to get a new library."], "a": 3},
+{"q": "Half of the class boycotted the event. This means that they", "o": ["helped put on the event.", "ridiculed the event.", "refused to attend the event.", "attended the event."], "a": 2},
+{"q": "The speaker extended her hand to the company president after the speech. This means that she", "o": ["held out her hand.", "took back her hand.", "hid her hand.", "looked at her hand."], "a": 0},
+{"q": "Who might wear an expression of triumph?", "o": ["the winner of a spelling bee", "a diner in a restaurant", "a criminal being sent to jail", "someone in an earthquake"], "a": 0},
+{"q": "To have custody of someone is to", "o": ["send that person gifts.", "give part-time care to that person.", "act as that person's guardian.", "be related to that person."], "a": 2},
+{"q": "Farragut led the campaign to seize New Orleans. This means that he", "o": ["was trying to capture the most votes.", "headed the military moves to capture the city.", "was in charge of the plan to replace its mayor.", "marched at the head of an angry mob."], "a": 1},
+{"q": "To extend human life would be to", "o": ["study it thoroughly.", "value it highly.", "understand it well.", "make it longer."], "a": 3},
+{"q": "When can you expect a legal verdict?", "o": ["when you apply for a driver's license", "when you run a red light", "when you reach the end of a trial", "when you receive a speeding ticket"], "a": 2},
+{"q": "A violation of your civil rights is", "o": ["an explanation of the rights you have.", "an action that denies you your legal rights.", "a questioning of your rights.", "a temporary limitation of your rights."], "a": 1},
+{"q": "When Octavian returned to Rome in triumph, he had just", "o": ["had a long rest on his country estate.", "come to ask for more money.", "conquered Rome's enemies.", "bought a new chariot."], "a": 2},
+{"q": "The male lions had to be segregated so they did not fight. Segregated means", "o": ["fed often.", "drugged.", "kept apart.", "carefully introduced to one another."], "a": 2},
+{"q": "The supreme representative of the American people is", "o": ["the average family.", "a court justice.", "a state senator.", "the president of the United States."], "a": 3},
+{"q": "Who is most likely to take someone into custody?", "o": ["a nurse", "the manager of a bank", "a police officer", "a teacher"], "a": 2},
+{"q": "Joshua's aunt is campaigning for state senator. This means that she", "o": ["is in the state senate.", "is running for the office of state senator.", "is employed by a state senator.", "is writing speeches for a state senator."], "a": 1},
+{"q": "Stephanie degraded herself by cheating on her math test. Degraded means", "o": ["relieved.", "disgraced.", "upset.", "exasperated."], "a": 1},
+{"q": "Nathan suggested a boycott of non-union stores. In this case, a boycott is", "o": ["a group decision to stop dealing with those stores.", "a conference with the store managers.", "a plan to identify these stores.", "a plan to show support of these stores."], "a": 0},
+{"q": "Spain's rule extended far to the north. Extended means", "o": ["enlarged.", "strengthened.", "weakened.", "stretched."], "a": 3},
+{"q": "To give your verdict on something is to", "o": ["give your word of honor.", "state your opinion of it.", "give a careful description of it.", "commit yourself to doing it."], "a": 1},
+{"q": "Integration is the process of", "o": ["thinking about new ideas.", "looking into something.", "uniting different elements into a whole.", "dividing something into parts."], "a": 2},
+{"q": "To triumph over bad habits is to", "o": ["worry about them.", "win an argument about them.", "attempt to break them.", "overcome them."], "a": 3},
+{"q": "What is an example of segregation?", "o": ["putting students of different races in different schools", "holding protest marches", "making laws that defy the United States Constitution", "putting students of different races in the same school"], "a": 0},
+{"q": "To extend an invitation to your neighbors is to", "o": ["withdraw it.", "carry it.", "offer it.", "forward it."], "a": 2}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
