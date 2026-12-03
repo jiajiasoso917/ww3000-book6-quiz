@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 7 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 7 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L7 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L7";
+const LESSON_NUM = 7;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. Mikayla excels at math.", "o": ["falters", "fails", "shines", "tutors"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The doctor soon soothed the child.", "o": ["bandaged", "calmed", "bothered", "treated"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Hardy sailors were needed for the voyage.", "o": ["tough", "unmarried", "experienced", "versatile"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Where is the origin of the Nile River?", "o": ["outlet", "route", "port", "beginning"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The puppets were realistic.", "o": ["attractive", "alive", "remarkable", "lifelike"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The monotony of winter weather can be depressing.", "o": ["glory", "sameness", "foolishness", "heat"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. His songs were all mediocre.", "o": ["bland", "solemn", "outstanding", "ordinary"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The performance exhausted them.", "o": ["revived", "tired", "irked", "embarrassed"], "a": 0},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The baby needed constant attention.", "o": ["aggressive", "impatient", "loving", "occasional"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. After swimming, Christina was ravenous.", "o": ["relaxed", "full", "dry", "lively"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. People were asked to wear casual clothes to the party.", "o": ["unsuccessful", "formal", "colorful", "immense"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Mr. Soo is a veteran photographer.", "o": ["peaceful", "unknown", "beginning", "natural"], "a": 2},
+{"q": "The two students brawled on the front lawn. Brawled means", "o": ["sang loudly.", "shouted insults at others.", "had a picnic.", "got into a fight."], "a": 3},
+{"q": "We had a casual discussion about the problem. Casual means", "o": ["unplanned.", "calm.", "animated.", "hostile."], "a": 0},
+{"q": "My friends were constant throughout the crisis. This means that they were", "o": ["giving me bad advice.", "disloyal.", "always there to help me.", "unbiased."], "a": 2},
+{"q": "The Clarks have exhausted their savings. This means that they", "o": ["added to their savings.", "have invested their savings.", "are tired of saving money.", "have used up all that they saved."], "a": 3},
+{"q": "Early bargain-hunters stampeded through the shop doors. The shoppers", "o": ["brought their pets into the store.", "rushed inside in a wild group.", "entered in a line.", "stomped their feet as they entered."], "a": 1},
+{"q": "An example of punctuation is", "o": ["a flat tire.", "a prompt answer.", "a comma.", "a wound."], "a": 2},
+{"q": "My grandfather is called a veteran because he", "o": ["gives health care to animals.", "is quite old.", "fought in the Korean War.", "has had an adventurous life."], "a": 2},
+{"q": "A person who is realistic is likely to", "o": ["expect the worst.", "never make plans.", "hope for the best.", "consider the cost of things."], "a": 3},
+{"q": "Ron lost his jacket during the brawl. This means he lost it", "o": ["during a heavy storm.", "while he was fighting.", "while moving in a crowd.", "while chasing his dog."], "a": 1},
+{"q": "I have a casual job babysitting for the Garcias. This means that I", "o": ["babysit for them once in a while.", "babysit for them every weekend.", "don't dress up when I go to their house.", "don't play with the children while I'm working."], "a": 0},
+{"q": "A speaker might punctuate her remarks with", "o": ["long words.", "breathing.", "gestures.", "an entertaining style."], "a": 2},
+{"q": "Which activity would most people consider monotonous?", "o": ["playing soccer", "watching an adventure movie", "watching a dryer go around", "eating in a restaurant"], "a": 2},
+{"q": "The place where the race originated is", "o": ["the place you send your registration form.", "the city where the race takes place.", "the finish line.", "the starting point."], "a": 3},
+{"q": "The aloe plant may soothe burns. This means that it", "o": ["makes burns sting more.", "may make the burns less painful.", "often causes burns.", "may make the burns heal more slowly."], "a": 1},
+{"q": "To be ravenous for adventure is to", "o": ["hate taking risks.", "be celebrated as an adventurer.", "long intensely for adventure.", "be paid for taking risks."], "a": 2},
+{"q": "When it comes to acting, Adam is a veteran. This means he", "o": ["is very experienced.", "is very reliable.", "has trouble memorizing his lines.", "plays the part of a doctor."], "a": 0},
+{"q": "Pay attention when you punctuate", "o": ["a cut on your finger.", "an essay.", "dinner at someone's house.", "a movie."], "a": 1},
+{"q": "Cowhands stay alert for stampedes. A stampede is", "o": ["a wild animal that preys on cattle.", "a mad dash of frightened animals.", "a place where cattle can be pastured.", "a cattle disease."], "a": 1},
+{"q": "The law limits automobile exhaust. Exhaust refers to", "o": ["the speed at which a car is driven.", "the types of gasoline sold at stations.", "engine power.", "the waste gases from a car."], "a": 3},
+{"q": "The constant temperature in the greenhouse helped the plants to grow. Constant means", "o": ["unchanging.", "varying.", "high.", "moderate."], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
