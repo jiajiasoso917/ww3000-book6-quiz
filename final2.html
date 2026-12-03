@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Final Test 2 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Final Test 2 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>The Real Tom and Huck</h2>
+<p><i>Tom Sawyer</i> is one of Mark Twain&rsquo;s best-loved works. One of the main reasons for that is that the book&rsquo;s characters Tom Sawyer and Huckleberry Finn seem so realistic. These two <b>unruly</b>, adventurous boys are so true to life that it&rsquo;s hard to believe that they&rsquo;re mere fiction. In fact, they are not entirely fictional, for in a way these characters really did <b>exist</b>. In a small town in Missouri, a boy called Sam Clemens was always getting into mischief with his friends. Many years later, writing under the pen name of Mark Twain, Sam Clemens turned to memories of his boyhood to write his stories. Tom Sawyer is based on young Sam himself. Huck Finn is based on Sam&rsquo;s best friend Tom Blankenship. In addition, the boys&rsquo; hometown of Hannibal, Missouri, <b>furnished</b> the setting for Tom Sawyer&rsquo;s home, St. Petersburg.</p>
+<p>Tom Blankenship made a great impression on Sam Clemens. Tom was allowed to do anything he wanted, for he had no mother to look after him. He never went to school. His education consisted of catching and cleaning fish and acquiring other truly useful skills. No one <b>restrained</b> him. Tom Blankenship was, according to Twain, &ldquo;the only really independent person&mdash;boy or man&mdash;in the community, and by <b>consequence</b> he was tranquilly and continuously happy and was envied by all the rest of us.&rdquo; The fact that other boys&rsquo; parents forbade them to associate with him only reinforced Blankenship&rsquo;s <b>appeal</b>.</p>
+<p>Some of the things that Sam and his friends did inspired the adventures in the books. For example, the treasure hunt in <i>Tom Sawyer</i> is loosely based on a <b>genuine</b> incident involving Sam, Tom, and another boy. Hannibal&rsquo;s <b>inhabitants</b> had kept alive a legend about buried treasure. As the story went, a fur trapper had buried treasure in the vicinity and had never dug it up again. One day Tom told Sam and another friend that he had had a wonderful dream. In his dream, Tom had revealed the treasure&rsquo;s location. He said that if they would help him dig for it, he would share it with them. It was a blazing hot summer day, but Sam and the friend dug for hours. Tom sat under a shady tree as their <b>sentinel</b>. At the end of the day, the two diggers decided that they had not dug deep enough. They returned to dig a second day. By the end of the afternoon, Sam and the friend <b>griped</b> that it was time to quit. That night, however, Tom dreamed that the treasure was somewhere else. Hearing his dream, the other two put in a third day of digging in the hot sun. Then, thoroughly <b>exhausted</b>, Sam and the other boy announced that they were giving up the search for good. Tom was forced to give up on the treasure, too, but he <b>insisted</b> that the problem was with their digging&mdash;not with his dreams. It was proof of Tom&rsquo;s influence over the other boys that they never questioned the truth of his dreams or his unwillingness to use a shovel himself.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F2";
+const LESSON_NUM = 112;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 2";
+const QUESTIONS = [
+{"q": "<b>Unruly</b> boys are ones who", "o": ["lived in times past.", "need hair cuts.", "are boisterous.", "are fanciful."], "a": 2},
+{"q": "In this passage, to <b>exist</b> is to", "o": ["be real.", "occur somewhere.", "manage to stay alive.", "be a character in a book."], "a": 0},
+{"q": "Hannibal <b>furnished</b> the book's setting. <b>Furnished</b> means", "o": ["provided.", "contributed furniture to.", "described.", "outlined."], "a": 0},
+{"q": "Tom was <b>restrained</b> by no one. This means that he", "o": ["never had any useful training.", "was under no one's control.", "wasn't afraid of anyone.", "wasn't approved of by anyone."], "a": 1},
+{"q": "In the second paragraph, the words <b>by consequence</b> mean", "o": ["more importantly.", "in spite of that.", "as a result.", "without a doubt."], "a": 2},
+{"q": "To say that Tom Blankenship has <b>appeal</b> means that", "o": ["he wants to be friends with everyone.", "many people find him interesting.", "he is very brave.", "he is rich."], "a": 1},
+{"q": "A <b>genuine</b> incident is one that", "o": ["is sincere.", "is different from a later version.", "is realistic.", "really took place."], "a": 3},
+{"q": "Hannibal's <b>inhabitants</b> were", "o": ["the people visiting there.", "the people dwelling there.", "the people living nearby.", "the people who had been there the longest."], "a": 1},
+{"q": "Acting as <b>sentinel</b>, Tom", "o": ["relaxed and dozed.", "gave the other boys orders.", "guarded the digging site.", "made all the plans."], "a": 2},
+{"q": "As it is used in this passage, <b>griped</b> means", "o": ["complained.", "annoyed.", "announced.", "voted."], "a": 0},
+{"q": "The <b>exhausted</b> boys were", "o": ["in a bad mood.", "out of patience.", "losing faith.", "tired out."], "a": 3},
+{"q": "Tom <b>insisted</b> that the problem lay in the digging. <b>Insisted</b> means", "o": ["suggested.", "firmly declared.", "mumbled.", "whined."], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

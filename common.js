@@ -13,8 +13,11 @@ function startQuiz(){
   const name=document.getElementById('studentName').value.trim();
   const cls=document.getElementById('studentClass').value.trim();
   if(!name||!cls){alert('Please fill in your name and class. 请先填姓名和班级。');return;}
-  // Fisher-Yates shuffle of questions and of options, fresh on every start/retry
-  order = shuffle(QUESTIONS.map((qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) })));
+  // Fisher-Yates shuffle of options, fresh on every start/retry.
+  // Questions are shuffled too, unless the page sets NO_SHUFFLE (review tests
+  // follow the passage in order, so they must not be shuffled).
+  const build = (qq,i)=>({q:qq, idx:i, opts: shuffle(qq.o.map((t,oi)=>({t, oi}))) });
+  order = (typeof NO_SHUFFLE !== 'undefined' && NO_SHUFFLE) ? QUESTIONS.map(build) : shuffle(QUESTIONS.map(build));
   const box=document.getElementById('questions'); box.innerHTML='';
   order.forEach((item,n)=>{
     const d=document.createElement('div'); d.className='q';
@@ -66,12 +69,14 @@ function submitQuiz(){
 
 function copyScore(){
   if(!lastResult) return;
-  const text = lastResult.name+' '+lastResult.class+' Book 6 Lesson ' + LESSON_NUM + ': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
+  const label = (typeof RESULT_LABEL !== 'undefined') ? RESULT_LABEL : ('Lesson ' + LESSON_NUM);
+  const text = lastResult.name+' '+lastResult.class+' Book 6 ' + label + ': '+lastResult.score+'/'+lastResult.total+', correct '+lastResult.correct;
   navigator.clipboard.writeText(text).then(()=>alert('Copied! 已复制。'));
 }
 
 async function saveScore(r){
   if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return; // not configured yet: copy-score fallback
+  if(typeof NO_SAVE !== 'undefined' && NO_SAVE) return; // review tests: no book/test column in the results table yet
   try{
     await fetch(SUPABASE_URL+'/rest/v1/results',{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:r.name,class:r.class,lesson:LESSON_NUM,score:r.score,correct_count:r.correct,submitted_at:new Date().toISOString()})});
   }catch(e){ /* keep the quiz working even if saving fails */ }

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Midterm Test 1 (Lessons 1–10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Midterm Test 1 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>The 1939 New York World&rsquo;s Fair</h2>
+<p>The New York World&rsquo;s Fair, which opened on April 30, 1939, <b>eclipsed</b> all previous international fairs. It was the most expensive fair to date, costing more than 150 million dollars to build. It was also the biggest. The fairgrounds covered 1,256 acres and included a river and lake. This vast <b>expanse</b> was created by filling in a city dump in Flushing Meadows, Queens. Ten thousand trees and one million tulips were planted in the landfill. There were three hundred substantial buildings put up on the site. These structures housed 1,500 <b>exhibits</b> from 58 foreign countries, 33 states, and 1,300 companies. The immense symbol of the fair welcomed guests to the fairgrounds: a tower shaped like a tall, skinny triangle together with a giant globe. The triangular tower was higher than the Washington Monument; the globe was as high as an eighteen-story building.</p>
+<p>During the fair&rsquo;s two-year run, a <b>continuous</b> stream of visitors poured through its gates. About forty-five million people came to view the fair&rsquo;s <b>incredible</b> sights and amusements. There was something for everyone, from thrilling rides like the parachute jump to displays of the latest scientific inventions. Fair-goers could watch cows being milked on a merry-go-round or take a ride on the Road of Tomorrow. Countries from around the world presented their arts and crafts as well as their achievements in science and industry.</p>
+<p>The name of the fair was &ldquo;The World of Tomorrow,&rdquo; which reflected the United States&rsquo; optimism about the future. The fair&rsquo;s creators believed that what had been <b>attained</b> so far was nothing compared to what would come to pass in the near future. Science-based business exhibits celebrated the <b>triumphs</b> of technology. They predicted new uses for the world&rsquo;s natural <b>resources</b>. One of the earliest television programs was broadcast from the fair to the very few people in New York City who had TV sets.</p>
+<p>The most popular feature of the fair was the <b>unique</b> Futurama exhibit. <b>Hordes</b> of people stood in line for hours to enter it. This 3,600-square-foot exhibit was a <b>realistic</b> scale model showing an area of the United States as it might be in 1960. The model city included 1,500-foot-high buildings that were like small cities in themselves. Inhabitants would live, work, and shop in the same building. There were parklands and small towns outside the model city. Visitors to Futurama were carried in moving chairs past animated displays. A sound device in each chair told them what to <b>anticipate</b> in the future.</p>
+<p>The exhibit&rsquo;s makers correctly predicted that telescopes would become amazingly powerful; they foresaw that freeways would dominate our landscapes. However, they also predicted that many people would live outside the cities in one-factory farm villages. They thought that liquid air would power vehicles; they believed that energy would arrive in homes by means of radio waves. Today, some of their predictions seem foolish and even childish to us. Yet we, too, share some of their dreams. Like them, we hope that a cure for cancer will be a part of the future. We envision a day when our natural resources will be protected and wisely used.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M1";
+const LESSON_NUM = 101;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 1";
+const QUESTIONS = [
+{"q": "In this passage, <b>eclipsed</b> means", "o": ["outshone.", "hid.", "saw.", "outspent."], "a": 0},
+{"q": "An <b>expanse</b> refers to", "o": ["money paid out.", "fencing.", "a stretch of land.", "a small city."], "a": 2},
+{"q": "<b>Exhibits</b> are", "o": ["guests.", "works of art.", "entertainment devices.", "displays."], "a": 3},
+{"q": "A <b>continuous</b> stream of visitors is one that", "o": ["is sparse.", "doesn't seem to stop.", "acts boisterous.", "seems very eager."], "a": 1},
+{"q": "Visitors found the fair's sights <b>incredible</b>. This means that", "o": ["they decided what they saw was not real.", "it was hard for them to believe in what they saw.", "the sights made them thoughtful.", "they found the sites notable."], "a": 1},
+{"q": "In this passage, <b>attained</b> means", "o": ["got.", "invented.", "achieved.", "imagined."], "a": 2},
+{"q": "An ANTONYM for <b>triumphs</b> is", "o": ["accomplishments.", "questions.", "monotony.", "failures."], "a": 3},
+{"q": "In this passage, <b>resources</b> refers to", "o": ["clear ideas about solving problems.", "supplies of materials that can be used when needed.", "survival skills.", "unsettled territories."], "a": 1},
+{"q": "The Futurama exhibit was <b>unique</b>. <b>Unique</b> means", "o": ["a good idea.", "very popular.", "brilliantly crafted.", "the only one of its kind."], "a": 3},
+{"q": "Which of the following is a SYNONYM for <b>hordes</b>?", "o": ["crowds", "lines", "mixtures", "armies"], "a": 0},
+{"q": "The exhibit was a <b>realistic</b> scale model. <b>Realistic</b> means", "o": ["practical.", "alive.", "lifelike.", "smaller than life."], "a": 2},
+{"q": "In this passage, <b>anticipate</b> means", "o": ["dread.", "expect.", "attempt.", "bring about."], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

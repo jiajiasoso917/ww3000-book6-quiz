@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Final Test 3 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Final Test 3 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F3 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>The War of the Worlds</h2>
+<p>One of the greatest <b>hoaxes</b> of all time was not intended to be one. The American public was misled by its own failure to question <b>fantastic</b> and impossible &ldquo;facts.&rdquo;</p>
+<p>In 1938, radios provided entertainment the way that television does today. Music, news, comedy, adventure tales, and serious drama attracted a wide circle of listeners. Drama fans often enjoyed a show that featured plays by the <b>prominent</b> actor and director Orson Welles. On October 30, Welles and his cast put on an <b>adaptation</b> of a famous novel called <i>War of the Worlds</i>, in which Martians land on Earth. To make the play more exciting for radio listeners, Welles rewrote it to sound like a news broadcast.</p>
+<p>Welles&rsquo;s <b>preliminary</b> remarks made it clear that the audience was about to hear a play. Listeners then heard dance music, as they would during an ordinary radio show. During the music, an actor broke in and <b>declared</b> that a space ship had landed. As the show continued, other actors pretended to be reporters or government officials watching the Martians take over the United States. They provided <b>elaborate</b> descriptions of the horrors that emerged from the space ship. One newscaster cried, &ldquo;Something&rsquo;s wriggling out of the shadow like a gray snake. Now it&rsquo;s another one, and another. They look like tentacles to me. There, I can see the thing&rsquo;s body. It&rsquo;s large as a bear and it glistens like wet leather. But that face. It... it&rsquo;s indescribable. I can hardly force myself to keep looking at it.&rdquo; Background sounds and the actors&rsquo; frightened voices made it sound as if a real <b>catastrophe</b> was taking place.</p>
+<p>Welles&rsquo;s aim had been to fascinate his audience, not terrify it. He never imagined the <b>effect</b> that the program would have on some of the people who tuned in late. It never occurred to him that anyone could think such an impossible event could be true. Some people, however, believed anything they were told, and were convinced that the Martians were real. They never questioned the likelihood of such an <b>extraordinary</b> event. They never even thought to check its truth by tuning in to other radio stations. Instead, they panicked. Believing their lives were in <b>jeopardy</b>, some people hid in cellars or other places that seemed safe. Many loaded up their cars and tried to flee to the countryside, creating traffic jams on the roads leading out of cities.</p>
+<p>The program caused a lot of controversy. People who had been fooled were not ashamed of themselves but angry with Welles. They demanded that the government take <b>drastic</b> measures, such as prohibiting programs of that kind to be broadcast. Other people felt that the program taught a valuable lesson. According to one writer, &ldquo;Mr. Orson Welles and the Mercury Theater of the Air have made one of the most fascinating and important demonstrations of all time. They have proved that a few effective voices, accompanied by sound effects, can convince masses of people of a totally unreasonable, completely fantastic proposition as to create a nation-wide panic.&rdquo; The same writer predicted it would become easy to use mass communications to manipulate the public&rsquo;s thoughts and actions.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F3";
+const LESSON_NUM = 113;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 3";
+const QUESTIONS = [
+{"q": "<b>Hoaxes</b> are", "o": ["radio plays.", "mistakes that confuse people.", "acts intended to fool people.", "unfortunate errors."], "a": 2},
+{"q": "In the first paragraph, <b>fantastic</b> means", "o": ["interesting.", "marvelous", "hard to believe.", "odd."], "a": 2},
+{"q": "A <b>prominent</b> actor is one who", "o": ["is well known.", "is easy to see.", "stands out in a landscape.", "is very talented."], "a": 0},
+{"q": "Orson Welles's <b>adaptation</b> was", "o": ["a plan to convince people that Martians are real.", "a play that was developed from a novel.", "a plan for using radios in a more useful way.", "a scheme to attract a wider audience."], "a": 1},
+{"q": "<b>Preliminary</b> remarks are remarks", "o": ["made to soothe people.", "that explain what is happening.", "made before a main program.", "that explain a musical number."], "a": 2},
+{"q": "A SYNONYM for <b>declared</b> is", "o": ["worried.", "dissented.", "questioned.", "stated."], "a": 3},
+{"q": "What is an <b>elaborate</b> description?", "o": ["one that describes a splendid sight", "one that is full of details", "one that is difficult to follow", "one that is very terse"], "a": 1},
+{"q": "Another word for <b>catastrophe</b> is", "o": ["invasion.", "expedition.", "disaster.", "arrival."], "a": 2},
+{"q": "An <b>effect</b> is something that", "o": ["is a result of something else.", "frightens people.", "causes people to make mistakes.", "tricks people."], "a": 0},
+{"q": "An ANTONYM for <b>extraordinary</b> is", "o": ["peculiar.", "superb.", "disturbing.", "common."], "a": 3},
+{"q": "People felt they were in <b>jeopardy</b>. <b>Jeopardy</b> is", "o": ["a state of panic.", "the condition of being uninformed.", "great danger.", "a need for reassurance."], "a": 2},
+{"q": "What is a <b>drastic</b> measure?", "o": ["a stern act", "an extreme action", "a legal action", "a practical solution"], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

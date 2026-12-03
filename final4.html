@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Final Test 4 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Final Test 4 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F4 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Captains Courageous</h2>
+<p>The writer Rudyard Kipling was impressed by the <b>hardy</b> men who fished the Grand Bank in the North Atlantic Ocean. His admiration led to his writing <i>Captains Courageous</i>, an adventure novel set on a fishing boat. It was first published in 1897 and has remained in print ever since.</p>
+<p>The main character, Harvey Cheyne, is the spoiled, <b>arrogant</b> son of an incredibly rich man. His father ignores him and his mother spoils him. When the story opens, twelve-year-old Harvey is on an ocean liner traveling from New York to Europe. He swaggers into the lounge and tries to impress the gentlemen relaxing there. Instead, they dislike and pity him. One later remarks that he can see good in Harvey, but that someone needs to bring it out. Harvey shows off by accepting a strong cigar from one of the men, but the cigar makes him sick. He staggers out of the lounge to the ship&rsquo;s rail. There he is <b>enveloped</b> by a wave that washes him overboard.</p>
+<p>When he comes to his senses, Harvey finds himself lying on a pile of fish in a small rowboat. He had been dragged out of the water in someone&rsquo;s fishing <b>haul</b>. Taken to the main fishing boat, Harvey announces that his father will pay well if the captain immediately returns him to New York. Captain Troop dismisses the boy&rsquo;s remarks about his father&rsquo;s wealth as <b>fanciful</b>. He thinks they are the result of a head injury when he was swept overboard. The captain informs Harvey that they are one thousand miles from New York and that they are certainly not going to turn back. If they did so, they would lose most of their profits from the fishing season. This sum would be far greater than the <b>paltry</b> reward that could be expected from Harvey&rsquo;s father.</p>
+<p>Harvey realizes that he has no choice but to <b>accompany</b> the crew and work with them for the next four months. Making the best of his situation, he turns into a <b>diligent</b> worker. He begins to win the respect of the others on board. He also makes his first really close friend, the captain&rsquo;s son Dan, a boy of his own age. With Dan as his example, Harvey takes on his tasks without protesting. He discovers the satisfaction of going to bed <b>fatigued</b> after putting in a good day&rsquo;s work. As the months pass, Harvey is <b>elated</b> to realize that he is liked and accepted by the crew. He recognizes that his <b>contributions</b> have played their part in making their fishing trip a success.</p>
+<p>By the time the boat returns home, Harvey feels like the older and wiser brother of his earlier self. Quietly, he gets word to his father that he is alive. Soon his parents come to get him in their private railroad car. Captain Troop is stunned to find out that Harvey&rsquo;s tales about his family are true. When Harvey and his father talk, his father <b>appreciates</b> Harvey&rsquo;s changes for the better. For the first time, father and son respect one another. They begin to plan a future for Harvey that will someday become a partnership between them.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F4";
+const LESSON_NUM = 114;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 4";
+const QUESTIONS = [
+{"q": "An ANTONYM for <b>hardy</b> is", "o": ["feeble.", "stubborn.", "strong.", "apprehensive."], "a": 0},
+{"q": "An <b>arrogant</b> person is", "o": ["full of opinions.", "prejudiced.", "proud in a rude way.", "of no consequence."], "a": 2},
+{"q": "When Harvey is <b>enveloped</b> by the wave, he is", "o": ["knocked over by it.", "sprayed by it.", "splashed by it.", "covered by it."], "a": 3},
+{"q": "In this passage, <b>haul</b> describes", "o": ["the amount caught at one time in a fishing net.", "a long distance.", "the act of pulling something.", "a boat used for fishing."], "a": 0},
+{"q": "In the third paragraph, <b>fanciful</b> means", "o": ["honest.", "blustering.", "untrue.", "marvelous."], "a": 2},
+{"q": "A <b>paltry</b> reward is", "o": ["generous.", "quite small.", "slow to appear.", "grudging."], "a": 1},
+{"q": "In this passage, <b>accompany</b> means", "o": ["work with.", "get to know someone.", "go along with.", "surrender to someone."], "a": 2},
+{"q": "As a <b>diligent</b> worker, Harvey", "o": ["was very lively and active.", "put care and effort into what he did.", "learned quickly.", "was cheerful."], "a": 1},
+{"q": "A SYNONYM for <b>fatigued</b> is", "o": ["filthy.", "early.", "exhausted.", "silent."], "a": 2},
+{"q": "How does an <b>elated</b> person feel?", "o": ["surprised by a new thought", "placid and satisfied", "a little apprehensive", "happy and excited"], "a": 3},
+{"q": "What was Harvey's <b>contribution</b>?", "o": ["the effort he put into the group's work", "the encouragement he felt", "a large sum of money", "useful advice"], "a": 0},
+{"q": "In this passage, <b>appreciates</b> means", "o": ["can't quite believe.", "is overpowered by.", "sees the worth of.", "increases in value."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

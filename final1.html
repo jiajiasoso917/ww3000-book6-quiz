@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Final Test 1 (Lessons 1–20)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Final Test 1 (Lessons 1&ndash;20)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: F1 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Down the Colorado River</h2>
+<p>The Colorado River <b>wends</b> its way through the precipitous rock walls of the Grand Canyon. Until the middle of the nineteenth century, this watercourse had never been navigated. Much of the <b>territory</b> in the vicinity of the canyon was still uncharted. In 1858, Lieutenant Joseph Ives and his party of trailblazers rode along the canyon. They then followed an extremely steep trail down the side of the canyon. It was so horrendous that some of the men crawled on their hands and knees. Lieutenant Ives wrote, &ldquo;It seems by nature that the Colorado River, along the greatest portion of its lonely and majestic way, shall be forever unvisited and undisturbed.&rdquo;</p>
+<p>In 1869, however, a science professor and Civil War <b>veteran</b> named John Wesley Powell coordinated an <b>expedition</b> of ten men to explore the canyon by boat. Although he was only thirty-five years old, Powell had already successfully explored the Rocky Mountains. He had a knack for securing the necessary financial backing to fund his projects and for finding volunteers for his expeditions. Except for Powell&rsquo;s brother, all his recruits for this project were tough and experienced mountain men. However, Powell included no boatmen on his crew, not realizing what a challenge the river would present.</p>
+<p>Powell and his men <b>commenced</b> their journey in four boats from Green River Station. They appreciated the fact that their trip would be a <b>perilous</b> one. They&rsquo;d heard reliable stories of deaths on the river and of previous failed expeditions. Powell and his crew had attempted to <b>anticipate</b> the perils that lay ahead. But they had not fully realized just how <b>treacherous</b> the Colorado River was. Within a month, they had lost one boat and most of their supplies. One man announced that he had experienced &ldquo;more excitement than a man deserves in a lifetime&rdquo; before he left and hiked back alone. The rest continued on their journey.</p>
+<p>The chief hazard of the river was its frequently occurring rapids. It was extremely difficult to <b>manipulate</b> a boat through these ferocious, fast-moving stretches of water without capsizing. Sometimes the men got past the rapids by towing the boats along the bank. Other times they <b>hauled</b> the boats over the canyon&rsquo;s narrow, rocky shores. Several of the men came dangerously close to drowning. In addition to the rapids, they had other risks to face. Once, a whirling wind whipped their campfire into a great blaze. They barely escaped by jumping into their boats. Some of their supplies were burned in the fire. More supplies were lost when the cook stumbled and dropped their cutlery and kitchen supplies into the water.</p>
+<p>In spite of each day&rsquo;s rigors, the men wrote in their journals at night. They wanted to record their enjoyment of the <b>marvelous</b> scenery around them. Powell did not forget that the purpose of the journey was to gather and record information. He filled his journal with eloquent descriptions of the landscape features and wildlife they saw. He did his best to draw an approximate map of the region.</p>
+<p>Eventually, Powell and his crew did <b>emerge</b> from the canyon. They had traveled for three months and covered over one thousand miles of the Colorado River. People had presumed them dead. But Powell had proven that the river could be navigated. He made a subsequent trip down the river in 1871 to gather more scientific data. Lake Powell on the Colorado River was named for Powell to honor his explorations.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "F1";
+const LESSON_NUM = 111;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Final Test 1";
+const QUESTIONS = [
+{"q": "What does <b>wends</b> mean?", "o": ["cuts", "travels", "slips", "gushes"], "a": 1},
+{"q": "A SYNONYM for <b>territory</b> is", "o": ["desert.", "wilderness.", "plains.", "region."], "a": 3},
+{"q": "In this passage, the word <b>veteran</b> means", "o": ["an experienced person.", "a person with knowledge of wild areas.", "an expert sailor.", "a person who has served in the armed forces during wartime."], "a": 3},
+{"q": "Powell put together an <b>expedition</b> of ten men. What does <b>expedition</b> mean?", "o": ["a group whose purpose is to meet with heads of state", "a group whose purpose is to go on a journey of exploration", "a plan for exploring an unknown area", "a small group of soldiers"], "a": 1},
+{"q": "What is an ANTONYM for the word <b>commenced</b>?", "o": ["ended", "started", "sustained", "transferred"], "a": 0},
+{"q": "A <b>perilous</b> journey is", "o": ["likely to take a long time.", "foolish.", "full of dangers.", "extensive."], "a": 2},
+{"q": "In this passage, to <b>anticipate</b> is to", "o": ["foresee and prepare for something.", "become excited about something.", "to dread something in the future.", "to ignore something."], "a": 0},
+{"q": "In this passage, <b>treacherous</b> refers to", "o": ["the traits of Powell's crew.", "the boats being used for the expedition.", "the Grand Canyon's rocky walls.", "the hidden dangers of the river."], "a": 3},
+{"q": "The men had to <b>manipulate</b> their boats. <b>Manipulate</b> means", "o": ["carry over rocks.", "tow.", "skillfully operate.", "manufacture."], "a": 2},
+{"q": "A SYNONYM for <b>hauling</b> is", "o": ["abandoning.", "carrying.", "tipping.", "floating."], "a": 1},
+{"q": "Which of the following is an example of <b>marvelous</b> scenery?", "o": ["a patch of weeds", "the boats used by Powell's expedition", "a campfire", "snow-capped mountain peaks"], "a": 3},
+{"q": "The men <b>emerged</b> from the canyon. This means that they", "o": ["were worn out by it.", "sent out messages from it.", "came out of it.", "swarmed through it."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

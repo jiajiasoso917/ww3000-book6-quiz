@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Midterm Test 2 (Lessons 1–10)</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Midterm Test 2 (Lessons 1&ndash;10)</h1>
+<p>Read the passage. Choose the best answer for each sentence or question about a bold word.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Test: M2 &nbsp;·&nbsp; Questions: 12 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div class="passage"><h2>Costume in the French Court</h2>
+<p>From 1643 to 1715, during the reign of Louis XIV, wealthy French people spent all their time at court. Yet, they had no real <b>function</b> in government. In fact, they rarely ever had to work outside the home. These bored nobles lived in or near the king&rsquo;s palace. They devoted their <b>leisure</b> time to finding ways to pass the time and show off their wealth. They did both by wearing <b>splendid attire</b>. Sometimes they changed their clothes several times a day.</p>
+<p>Dressing well was an art. Men and women&rsquo;s <b>apparel</b> was made of rich fabrics and decorated with expensive trims. At that time, cotton was a luxury fabric, along with satin and velvet. Cotton was a luxury because unlike today, it was imported and was quite scarce. Although men&rsquo;s clothing was not as fussy as it had been in earlier years, it was still heavily trimmed in gold and silver embroidery and braid. In 1644, a Paris merchant figured out how to color glass like precious gems. These fake jewels, as well as real ones, were strewn like stars on men and women&rsquo;s outfits. Lace, too, was very popular. It was worn as trim around necklines, cuffs, and even at the hems of men&rsquo;s breeches. Chinese silk stockings covered in patterns came into fashion in the 1670s.</p>
+<p>Some <b>superb</b> articles of clothing have survived from this period. They are densely covered with designs in gold and colored thread. Fruit, flowers, birds, and insects that seemed to come from fairy-tale gardens were popular designs. Amazingly, some of this clothing, such as wonderfully decorated men&rsquo;s vests, was made for ordinary daily use and not just for court <b>ceremonies</b>.</p>
+<p>Both men and women wore fancy hairstyles to complement their clothing. Men wore wigs. This trend <b>originated</b> with the previous king, Louis XIII, who had lost a lot of hair during an illness. At first the wigs were blended with the man&rsquo;s own hair. Over time, the wigs became fuller and thicker. Men had to shave their heads in order to wear them. The wigs rose up high and curled over their shoulders in thick clouds. Sometimes the hair of the wig <b>extended</b> to their waists.</p>
+<p>Women wore their hair in <b>lofty</b> styles, sometimes as much as a foot high. Their hair was arranged on brass wire frames and woven through with ribbons and lace. These ornaments were <b>supplemented</b> with flowers, bows, and even tiny figures. Some women went so far as to have their hairdressers create miniature landscapes in their hair, complete with tiny gardens. Artists made fun of this hairstyle in their drawings. Yet, the hairstyle remained popular for about thirty years.</p>
+<p>Although styles changed, <b>extravagant</b> dress remained fashionable for many decades. It was one of the most obvious means of showing off wealth and taste. In 1789, during the reign of Louis XVI, the French lower and middle classes rose up and successfully rebelled. One of the reasons for their anger was that bread was scarce because so much flour was used up to powder men&rsquo;s wigs and women&rsquo;s hairstyles. When a republic of the people was established, court dress was outlawed and simpler clothes became more popular.</p>
+</div>
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "M2";
+const LESSON_NUM = 102;
+const NO_SHUFFLE = true;
+const NO_SAVE = true;
+const RESULT_LABEL = "Midterm Test 2";
+const QUESTIONS = [
+{"q": "In this passage, <b>function</b> means", "o": ["important gathering.", "position.", "power.", "purpose."], "a": 3},
+{"q": "<b>Leisure</b> time refers to", "o": ["time spent working.", "time spent away from home.", "time not taken up by work.", "time used for shopping."], "a": 2},
+{"q": "A SYNONYM for <b>splendid</b> is", "o": ["nice.", "magnificent.", "pretty.", "costly."], "a": 1},
+{"q": "Which of the following is a type of <b>attire</b>?", "o": ["a velvet skirt", "a poodle", "a luxury car", "diamond earrings"], "a": 0},
+{"q": "A SYNONYM for <b>apparel</b> is", "o": ["curtains.", "table linens.", "furniture.", "clothing."], "a": 3},
+{"q": "A <b>superb</b> article of clothing is", "o": ["very old.", "in good condition.", "outstanding.", "flashy."], "a": 2},
+{"q": "Which one of the following is a <b>ceremony</b>?", "o": ["a wedding", "a bike ride", "a book club meeting", "spending a week at summer camp"], "a": 0},
+{"q": "In this passage, <b>originated</b> means", "o": ["declined.", "brought into style.", "became a law.", "substituted."], "a": 1},
+{"q": "Men&rsquo;s wigs sometimes <b>extended</b> to their waists. <b>Extended</b> means", "o": ["made longer.", "offered.", "reached.", "lay."], "a": 2},
+{"q": "In this passage, <b>lofty</b> means", "o": ["high.", "noble.", "proud.", "cloudlike."], "a": 0},
+{"q": "The puffs of hair were <b>supplemented</b> by other ornaments. <b>Supplemented</b> means", "o": ["replaced.", "weighed down.", "furnished.", "added to."], "a": 3},
+{"q": "An ANTONYM for <b>extravagant</b> is", "o": ["plain.", "frugal.", "primitive.", "unfashionable."], "a": 1},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
