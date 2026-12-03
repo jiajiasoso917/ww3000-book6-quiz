@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 5 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 5 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L5 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L5";
+const LESSON_NUM = 5;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. The monkey's antics entertained us.", "o": ["expressions", "feats", "actions", "features"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The stone's inscription was hard to make out.", "o": ["purpose", "structure", "age", "writing"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. His attire for the prom was expensive.", "o": ["clothing", "decoration", "hairstyle", "corsage"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The children stifled their giggles.", "o": ["finished", "silenced", "delayed", "squealed"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The old house was shrouded by fog.", "o": ["misted", "soaked", "covered", "dominated"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The painting expresses a mood of tranquility.", "o": ["calm", "uneasiness", "anger", "despair"], "a": 0},
+{"q": "For items 7-10, find an ANTONYM for each bold word. The performance captivated everyone.", "o": ["outlasted", "interested", "disgusted", "attracted"], "a": 2},
+{"q": "For items 7-10, find an ANTONYM for each bold word. The painters have been diligent.", "o": ["creative", "idle", "active", "unimaginative"], "a": 1},
+{"q": "For items 7-10, find an ANTONYM for each bold word. Patrick has deft fingers.", "o": ["long", "quick", "short", "clumsy"], "a": 3},
+{"q": "For items 7-10, find an ANTONYM for each bold word. They came up with a tentative solution.", "o": ["disagreeable", "approximate", "definite", "foolish"], "a": 2},
+{"q": "A tranquil scene might be", "o": ["a storm at sea.", "a blizzard blowing across the plains.", "the rides at a fair.", "a mountain lake on a sunny day."], "a": 3},
+{"q": "A garment with versatility is", "o": ["rainproof.", "useful for many occasions.", "worn over other garments.", "made to last a long time."], "a": 1},
+{"q": "Squirrels have an innate urge to store food. This means that squirrels", "o": ["do not know how to store food.", "sometimes have the urge to store food.", "know how to store food without being taught.", "are trained by their parents to store food."], "a": 2},
+{"q": "Shrouds are used to", "o": ["cover dead bodies.", "cover a bride's head during a wedding.", "cover tables.", "cover beds."], "a": 0},
+{"q": "During a total eclipse of the sun, the sun", "o": ["is visible from anywhere on Earth.", "blazes down upon Earth.", "hides the moon from view.", "is hidden by the moon."], "a": 3},
+{"q": "They acted under the shroud of darkness. Shroud means", "o": ["cover.", "protection.", "mist.", "threat."], "a": 0},
+{"q": "The novel evolved in the 1700s. This means that it", "o": ["was like modern novels right from the first.", "slowly developed and changed during the 1700s.", "disappeared in the 1700s due to lack of interest.", "declined in the 1700s and was not revived for a while."], "a": 1},
+{"q": "To improve your posture, you should", "o": ["study longer hours.", "spend more time practicing.", "sit up straight.", "cut junk foods out of your diet."], "a": 2},
+{"q": "What might stifle someone?", "o": ["a hilarious remark", "a solemn occasion", "a simple task", "a harmful gas"], "a": 3},
+{"q": "A versatile writer might produce", "o": ["grim poetry.", "essays, novels, and poetry.", "one novel every five years.", "two novels a year."], "a": 1},
+{"q": "Which of the following is most likely to be inscribed?", "o": ["a wedding ring", "tissue paper", "crayons", "a newspaper"], "a": 0},
+{"q": "The director attired the actors appropriately. Attired means", "o": ["gazed at.", "criticized.", "dressed.", "scrubbed."], "a": 2},
+{"q": "Does Mark Twain's writing eclipse Louisa May Alcott's? Eclipse means", "o": ["seem like.", "outdo.", "influence.", "mimic."], "a": 1},
+{"q": "They postured as wealthy people. This means that they", "o": ["were naturally arrogant.", "had become rich late in life.", "weren't wealthy but pretended to be.", "posed for a lot of pictures."], "a": 2},
+{"q": "Evolution is", "o": ["the study of Earth's history.", "the study of the movement of the planets.", "a sudden change of present conditions.", "the long, slow process of change."], "a": 3}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
