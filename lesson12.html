@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 12 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 12 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L12 &nbsp;·&nbsp; Questions: 25 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L12";
+const LESSON_NUM = 12;
+const QUESTIONS = [
+{"q": "For items 1-7, find a SYNONYM for each bold word. It takes two people to haul the net.", "o": ["toss", "secure", "pull", "repair"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Andrea was the victor.", "o": ["seller", "best", "chief", "winner"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Erika scoffed when she heard Jordan's explanation.", "o": ["smiled", "sneered", "sympathized", "disbelieved"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The problem baffled both students.", "o": ["interested", "involved", "confused", "required"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. He paid dearly for his blunder.", "o": ["purchase", "error", "safety", "peace"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Their faces were woeful.", "o": ["sorrowful", "grim", "lively", "calm"], "a": 0},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The actor made a sinister gesture.", "o": ["shy", "meaningful", "threatening", "unusual"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Sam abandoned his scheme to get rich.", "o": ["developed", "withheld", "abbreviated", "retained"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Morgan detected the flaw in the problem.", "o": ["noticed", "challenged", "provided", "overlooked"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The adversaries met in a dark alley.", "o": ["strangers", "friends", "relatives", "competitors"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. One sentinel stood at the gate.", "o": ["guard", "soldier", "spy", "major"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The horror movie featured a colossal fly.", "o": ["minute", "harmless", "charming", "weak"], "a": 0},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The couple blundered through the dance.", "o": ["waddled", "jumped", "glided", "twisted"], "a": 2},
+{"q": "Which of the following should be abandoned?", "o": ["a house in the path of a flood", "a windstorm", "a new rowboat", "a celebration"], "a": 0},
+{"q": "What could be found in a haul?", "o": ["moving boxes", "crabs", "a soccer team", "laundry"], "a": 1},
+{"q": "Brooding about your woes is useless. Woes means", "o": ["romances.", "debts.", "misfortunes.", "faults."], "a": 2},
+{"q": "A victorious general is one who", "o": ["speaks fluently.", "has retired from the army.", "fought in a foreign war.", "has won a battle."], "a": 3},
+{"q": "Anna overpowered the other debaters. This means that she", "o": ["threw them on the ground.", "got the best of them in arguments.", "spoke louder than anyone else.", "gave in to their more powerful arguments."], "a": 1},
+{"q": "What might someone rejoice over?", "o": ["getting accepted into college", "watching an interesting show", "getting a slight sunburn", "losing a wallet"], "a": 0},
+{"q": "Which of the following may face long hauls?", "o": ["teenagers applying for drivers' licenses", "sailors taking boats out on the bay", "drivers of moving vans", "students studying for tests"], "a": 2},
+{"q": "Richard blundered by telling her about the party. Blundered means", "o": ["shocked someone.", "did someone a favor.", "made a mistake.", "made up for an earlier mistake."], "a": 2},
+{"q": "The refugees lacked words to tell of their woes. Woes are", "o": ["miseries.", "needs.", "abilities.", "inconveniences."], "a": 0},
+{"q": "The college had to abandon the daycare program. This means that the college", "o": ["left the collapsing building.", "provided more funds for the program.", "reassessed the program's needs.", "withdrew its support."], "a": 3},
+{"q": "A siege is usually conducted by", "o": ["an orchestra.", "an army.", "a detailed map.", "a scout leader."], "a": 1},
+{"q": "It was a woeful mistake to drop out of school. Woeful means", "o": ["selfish.", "thoughtless.", "very bad.", "foolish."], "a": 2},
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
