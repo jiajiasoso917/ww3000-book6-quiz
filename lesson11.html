@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 11 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 11 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L11 &nbsp;·&nbsp; Questions: 31 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L11";
+const LESSON_NUM = 11;
+const QUESTIONS = [
+{"q": "For items 1-7, find a SYNONYM for each bold word. You should persevere in learning the guitar.", "o": ["persist", "improve", "hurry", "resign"], "a": 0},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Their attempt to save the harvest was futile.", "o": ["skillful", "premature", "successful", "hopeless"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. You'll need to abbreviate your speech.", "o": ["simplify", "illuminate", "shorten", "soften"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Leo sneered at our suggestions, even though he had none of his own.", "o": ["laughed", "scorned", "frowned", "smiled"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The group expressed unanimity on the issue.", "o": ["disagreement", "determination", "agreement", "uncertainty"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The soldiers felt grudging respect for their enemy.", "o": ["enthusiastic", "somber", "intense", "unwilling"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Anxiety possessed her as she stepped on stage.", "o": ["halted", "overcame", "left", "stunned"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Richard is resolute on this matter.", "o": ["unsure", "firm", "thoughtful", "careless"], "a": 0},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Her fanciful plans had no supporters.", "o": ["celebrated", "elaborate", "practical", "uninteresting"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Kelly possesses an outstanding character.", "o": ["dislikes", "lacks", "respects", "values"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The contract should exclude references to age.", "o": ["add", "stress", "include", "remove"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Amber murmured some appropriate words to the guest of honor.", "o": ["loud", "hilarious", "honest", "unsuitable"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Three unruly boys got on the bus.", "o": ["well-behaved", "well-dressed", "friendly", "sluggish"], "a": 0},
+{"q": "The lawyer's brief said that the jury was prejudiced. This means that the jury", "o": ["carefully considered all the facts in the case.", "decided based on feelings, not facts.", "returned a verdict of not guilty.", "could not reach a verdict."], "a": 1},
+{"q": "Majority is to most as", "o": ["pound is to weigh.", "final is to last.", "average is to least.", "meager is to abundant."], "a": 1},
+{"q": "Your possessions are", "o": ["your character traits.", "the things that you use.", "the things that you own.", "the people you are related to."], "a": 2},
+{"q": "There was strong prejudice against Darwin's ideas. Prejudice is", "o": ["lively debate.", "proof.", "a judgment made without facts.", "a group of opponents."], "a": 2},
+{"q": "Nicole's sneers were clearly intended as", "o": ["warnings.", "encouragement.", "approval.", "insults."], "a": 3},
+{"q": "Which of the following is an abbreviation?", "o": ["cab", "Dr.", "Miss", "bug"], "a": 1},
+{"q": "Some tax money is appropriated for fire protection. Appropriated means", "o": ["set aside.", "taken illegally.", "divided.", "passed around."], "a": 0},
+{"q": "Nathan's long hair prejudiced the interviewers. His hair", "o": ["distracted them from his words.", "amazed them.", "caused them to have an unfair opinion of him.", "made them envious."], "a": 2},
+{"q": "Mr. Garcia inspired Gabrielle to go to college. This means he", "o": ["paid her way to college.", "ordered her to go.", "argued her into going.", "got her excited about the idea."], "a": 3},
+{"q": "Which of the following shows perseverance?", "o": ["deciding to learn to use a skateboard", "practicing something until one is very good at it", "speaking sharply to a store clerk", "helping a friend shop for shoes"], "a": 1},
+{"q": "To be in possession of a fine house is to", "o": ["feel envious of its owners.", "live nearby.", "own it.", "be a welcome visitor to it."], "a": 2},
+{"q": "Austin has a grudge against his boss. This means that he", "o": ["has caught his boss doing something against the law.", "knows something that his boss doesn't.", "argues constantly with his boss.", "resents his boss."], "a": 3},
+{"q": "Which of the following is a unanimous vote in favor of something?", "o": ["eight for; two against", "ten for; zero against", "five for; five against", "one for; nine against"], "a": 1},
+{"q": "Which of the following might be unruly?", "o": ["a broken yardstick", "curly hair", "unlined paper", "sleeping kittens"], "a": 1},
+{"q": "The picture book shows a fanciful landscape. Fanciful means", "o": ["imaginary.", "forested.", "densely populated.", "not very practical."], "a": 0},
+{"q": "The writer lacks inspiration. This means that the writer", "o": ["has not been recently paid.", "gets no encouragement from family and friends.", "is not very talented.", "has no ideas that seem exciting or worthwhile."], "a": 3},
+{"q": "The mean farmer grudged his nephew his meals. Grudged means", "o": ["gave unwillingly.", "prepared.", "charged.", "kept track of."], "a": 0},
+{"q": "Anthony won by a majority of nine. This means that", "o": ["there were nine candidates, and Anthony got the most votes.", "he got nine votes and the other candidate got two.", "he got nine more votes than the other candidate.", "nine important people supported his campaign."], "a": 2},
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
