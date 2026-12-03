@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 20 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 20 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L20 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L20";
+const LESSON_NUM = 20;
+const QUESTIONS = [
+{"q": "For items 1-8, find a SYNONYM for each bold word. Taking that route was a rash thing to do.", "o": ["brave", "foolish", "wise", "intriguing"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. No one dwells in the Old Forest.", "o": ["hunts", "lives", "tracks", "lingers"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The travelers' garments were falling apart.", "o": ["tools", "trucks", "maps", "clothing"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Farmers tried to exterminate the prairie dogs.", "o": ["repel", "capture", "boycott", "destroy"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The prize was paltry.", "o": ["genuine", "worthless", "invaluable", "substitute"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The prince's knights wanted revenge.", "o": ["refreshments", "destruction", "retaliation", "restraint"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Is there a parking fee?", "o": ["map", "lot", "space", "charge"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The salesperson was insistent.", "o": ["polite", "pushy", "doubtful", "stubborn"], "a": 1},
+{"q": "For items 9-12, find an ANTONYM for each bold word. Gabrielle has a peculiar sense of humor.", "o": ["placid", "ordinary", "unusual", "superb"], "a": 1},
+{"q": "For items 9-12, find an ANTONYM for each bold word. A blustering storm kept us inside.", "o": ["rainy", "perpetual", "gentle", "violent"], "a": 2},
+{"q": "For items 9-12, find an ANTONYM for each bold word. The Vikings' revenge was horrible to watch.", "o": ["failure", "skirmish", "terror", "apology"], "a": 3},
+{"q": "For items 9-12, find an ANTONYM for each bold word. The audience swarmed into the auditorium.", "o": ["trickled", "stamped", "buzzed", "stampeded"], "a": 0},
+{"q": "Your dwelling is", "o": ["your school.", "your neighborhood.", "the structure you live in.", "the town you live in."], "a": 2},
+{"q": "Rodent food is made for", "o": ["dogs and cats.", "pet rats.", "birds of prey.", "tropical fish."], "a": 1},
+{"q": "A rash of prank calls came in on April 1. A rash is", "o": ["a lull.", "a pair of occurrences.", "a few occurrences.", "many occurrences."], "a": 3},
+{"q": "When you insist on something, you are", "o": ["making a firm demand.", "giving a thorough description of it.", "explaining why your opinion is correct.", "giving it up for the sake of peace."], "a": 0},
+{"q": "To dwell on your woes is to", "o": ["create more problems for yourself.", "put your troubles behind you.", "be unable to stop thinking about them.", "think of ways to solve your problems."], "a": 2},
+{"q": "You would be most likely to hear bluster from", "o": ["a weather forecaster.", "the captain of a boat.", "a salesclerk.", "a bully."], "a": 3},
+{"q": "A council is", "o": ["a public meeting room.", "an organized group of people with a purpose.", "a secret society.", "the officers of an institution."], "a": 1},
+{"q": "Which of the following could infest a picnic?", "o": ["wasps", "close friends", "outdoor games", "barbecued chicken"], "a": 0},
+{"q": "Vat is to water as", "o": ["tub is to bath.", "cup is to glass.", "sack is to grain.", "bottle is to air."], "a": 2},
+{"q": "The baby's rash showed up as", "o": ["a slight temperature.", "red marks on its skin.", "fussy behavior.", "constant crying."], "a": 1},
+{"q": "That custom is peculiar to the Pawnee. This means that", "o": ["the Pawnee know it is an odd custom.", "they practice the custom carefully.", "it is practiced only by them.", "they are the only people who don't practice the custom."], "a": 2},
+{"q": "Christine revenged herself on her brother by", "o": ["putting glue in his sneakers.", "inviting him to the movies.", "working quietly in her room.", "going out with her friends."], "a": 0},
+{"q": "A swarm of locusts settled on the field. The locusts", "o": ["were starving.", "were making a loud buzzing sound.", "were killing one another.", "were traveling in a dense mass."], "a": 3},
+{"q": "The customer blustered until the manager came out. Blustered means", "o": ["asked for help.", "was loud and threatening.", "pled with the sales clerk.", "waited patiently."], "a": 1},
+{"q": "A rodent is most likely to", "o": ["make a nest in a tree.", "growl when it sees a stranger.", "gnaw its way out of a cardboard box.", "fly from branch to branch."], "a": 2},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 16 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 16 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L16 &nbsp;·&nbsp; Questions: 28 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L16";
+const LESSON_NUM = 16;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. Inside the cave, they were struck with awe.", "o": ["terror", "anxiety", "joy", "wonder"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. People's memories often deceive them.", "o": ["assist", "trick", "believe", "rescue"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. We reinforced the posts holding up the dock.", "o": ["replaced", "attached", "strengthened", "rotated"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The sound of rain on the roof lulls me.", "o": ["soothes", "disturbs", "interests", "distracts"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The two runners collided.", "o": ["crashed", "competed", "blundered", "tied"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The steps down the cliff are treacherous.", "o": ["lofty", "secure", "dangerous", "crumbling"], "a": 2},
+{"q": "For items 7-11, find an ANTONYM for each bold word. We reacted strongly to her stern words.", "o": ["somber", "kind", "idle", "terse"], "a": 1},
+{"q": "For items 7-11, find an ANTONYM for each bold word. We'll just have to improvise our dance.", "o": ["rehearse", "produce", "introduce", "revise"], "a": 0},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Christina had a placid smile on her face.", "o": ["affectionate", "lofty", "nervous", "extraordinary"], "a": 2},
+{"q": "For items 7-11, find an ANTONYM for each bold word. Losing one's job can be a catastrophe.", "o": ["disaster", "benefit", "defeat", "education"], "a": 1},
+{"q": "For items 7-11, find an ANTONYM for each bold word. A treacherous soldier gave away their plan.", "o": ["stingy", "foolish", "sinister", "loyal"], "a": 3},
+{"q": "A typical consequence for breaking a rule is", "o": ["payment.", "a better grade.", "punishment.", "fame and glory."], "a": 2},
+{"q": "What is a loom used for?", "o": ["to sweep floors", "to weave fabric", "to tie up a boat", "to mislead someone"], "a": 1},
+{"q": "An awesome sight is likely to", "o": ["make you run away.", "cause you to laugh.", "fill you with wonder and amazement.", "make you scornful."], "a": 2},
+{"q": "The lion's lazy movements are deceptive. They", "o": ["mislead us into thinking it is too sluggish to move.", "tell us that the lion is about to nap.", "show how lions usually move.", "have meaning for other lions."], "a": 0},
+{"q": "Campers can use garbage bags to improvise rain capes. To improvise is to", "o": ["invent a new product.", "put something into storage.", "to pack something into something else.", "come up with a makeshift solution that will meet your needs."], "a": 3},
+{"q": "Speeding drivers are responsible for many traffic fatalities. Fatalities are", "o": ["crashes.", "injuries.", "traffic fines.", "deaths."], "a": 3},
+{"q": "The captain expected reinforcements to arrive by ship. Reinforcements are", "o": ["supplies needed to feed an army.", "weapons used by an army.", "extra people sent to provide help.", "the soldiers of an enemy army."], "a": 2},
+{"q": "A situation that is a priority is", "o": ["one that is difficult to deal with.", "at the top of a list of things to take care of.", "something that occurred before anything else did.", "one that must be kept secret."], "a": 1},
+{"q": "The error was of no consequence. This means that", "o": ["the error was not an error after all.", "no one admitted to making the error.", "no one important had made the error.", "the error was unimportant."], "a": 3},
+{"q": "Lull is to storm as", "o": ["pause is to traffic.", "shadow is to shade.", "silence is to peace.", "cloud is to rain."], "a": 0},
+{"q": "Since the due date loomed, I finally started my report. Loomed means", "o": ["passed.", "came frighteningly nearer.", "was postponed.", "was set at last."], "a": 1},
+{"q": "What is most likely to awe someone?", "o": ["watching a bad horror movie", "missing a bus", "watching a tightrope walker", "taking a warm bath"], "a": 2},
+{"q": "Where can a stern be found?", "o": ["in front of a car", "at a fish market", "in the middle of a road", "at the rear of a ship"], "a": 3},
+{"q": "Which of the following is a deception?", "o": ["claiming that you did a job that you didn't do", "taking a break from writing an essay", "spending long hours on the computer", "forgetting to do an errand"], "a": 0},
+{"q": "Predicament is to solution as", "o": ["trouble is to woe.", "leisure is to rest.", "bankrupt is to poor.", "question is to answer."], "a": 3},
+{"q": "A collision is likely to result when", "o": ["two people enter a plot against another.", "someone forgets to fill a car's gas tank.", "two trucks speed toward one another.", "two veteran skaters put on a show."], "a": 2},
+{"q": "A dark figure that looms out of the fog is most likely to", "o": ["seem familiar.", "seem sinister.", "make you smile.", "blunder into you."], "a": 1}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

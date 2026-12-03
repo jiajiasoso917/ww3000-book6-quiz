@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 15 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 15 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L15 &nbsp;·&nbsp; Questions: 32 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L15";
+const LESSON_NUM = 15;
+const QUESTIONS = [
+{"q": "For items 1-8, find a SYNONYM for each bold word. There was a good reason for Corey's apprehension.", "o": ["anger", "uneasiness", "terror", "thankfulness"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. They were scaling the mountain when the storm hit.", "o": ["mapping", "descending", "measuring", "climbing"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. A mist enveloped the forest.", "o": ["shrouded", "battered", "dampened", "exposed"], "a": 0},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The detective analyzed the crime.", "o": ["persecuted", "examined", "condemned", "excused"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Does this chair revolve?", "o": ["lower", "adjust", "swivel", "creak"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The velocity of bullet trains is amazing.", "o": ["efficiency", "range", "comfort", "speed"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The photographers traced the bear to a cave.", "o": ["drew", "tracked", "lured", "chased"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The cruise dates coincide with my scheduled vacation.", "o": ["disrupt", "follow", "match", "complicate"], "a": 2},
+{"q": "For items 9-13, find an ANTONYM for each bold word. The fire fused the sword to its sheath.", "o": ["separated", "melted", "revealed", "hid"], "a": 0},
+{"q": "For items 9-13, find an ANTONYM for each bold word. Michele composed herself before the meeting.", "o": ["dirtied", "denounced", "upset", "excused"], "a": 2},
+{"q": "For items 9-13, find an ANTONYM for each bold word. The production was extraordinary.", "o": ["brief", "average", "unusual", "inspiring"], "a": 1},
+{"q": "For items 9-13, find an ANTONYM for each bold word. There were a few traces of mud on the floor.", "o": ["tracks", "stains", "reminders", "clumps"], "a": 3},
+{"q": "For items 9-13, find an ANTONYM for each bold word. The tickets cost a mere three dollars.", "o": ["shocking", "perpetual", "vital", "substantial"], "a": 3},
+{"q": "Which of the following has scales?", "o": ["a flower", "a snake", "a mouse", "a roof"], "a": 1},
+{"q": "The first step in tracing a drawing is to", "o": ["buy a frame for it.", "put it on a photocopier.", "put a sheet of lightweight paper over the original.", "look in every room of the house."], "a": 2},
+{"q": "Did giants ever exist? The question is:", "o": ["Were giants ever real?", "Did giants manage to survive?", "Did giants ever leave records behind them?", "Were giants able to meet their basic needs?"], "a": 0},
+{"q": "Compose is to song as", "o": ["music is to art.", "paint is to painting.", "listen is to music.", "sing is to audience."], "a": 1},
+{"q": "Musical scales are", "o": ["the lines on which musical notes are drawn.", "short pieces to practice.", "a series of short tunes.", "a series of rising or falling notes."], "a": 3},
+{"q": "An analysis showed that the rock was mostly granite. An analysis is", "o": ["someone who studies stones.", "a display of precious stones.", "a process for cutting up stones into useful parts.", "a careful study of the whole and its parts."], "a": 3},
+{"q": "What is most likely to make someone apprehensive?", "o": ["getting money in the mail", "using a new shampoo", "walking past a fierce dog", "studying for three hours"], "a": 2},
+{"q": "A birthday that coincides with Independence Day is", "o": ["shortly before it.", "shortly after it.", "on the same date.", "in the same month."], "a": 2},
+{"q": "Which of these is shaped like a disk?", "o": ["a plate", "a basketball", "a can of soup", "a sheet of paper"], "a": 0},
+{"q": "A scale can be used to", "o": ["identify degrees of difference.", "clean fish.", "check the temperature of water.", "record growth."], "a": 0},
+{"q": "A few broken branches were the only traces of the storm. Traces are", "o": ["victims.", "damages.", "warnings.", "signs left behind."], "a": 3},
+{"q": "Strange fish exist deep in the sea. Exist means", "o": ["are caught.", "float.", "can be found.", "hide themselves."], "a": 2},
+{"q": "What is ice cream usually composed of?", "o": ["cream and sugar", "a banana split", "an accompaniment to pie", "grocery stores"], "a": 0},
+{"q": "This model is built on a scale of one inch to one foot. This means that", "o": ["if the original is six feet long, the model is six inches long.", "it measures between one inch and one foot.", "it is built on a platform one inch high and one foot square.", "it will be one foot long when completed."], "a": 0},
+{"q": "What is fusion?", "o": ["a mixed-up state of mind", "a state of dissolving", "the combining of matter, often by heating", "separating matter into small parts"], "a": 2},
+{"q": "Solar energy is", "o": ["energy from hot water.", "energy from the sun.", "the energy that one person produces.", "energy in the form of hard matter."], "a": 1},
+{"q": "Which of the following is a coincidence?", "o": ["choosing two flavors of ice cream for your cone", "seeing your best friend at your birthday party", "being certain that you can succeed at a task", "being born on your grandfather's birthday"], "a": 3},
+{"q": "You need warm clothes to exist in the Arctic. Exist means", "o": ["travel.", "stay alive.", "explore.", "visit."], "a": 1},
+{"q": "A doctor is likely to use scales to", "o": ["check your heartbeat.", "take a blood sample.", "check your weight.", "figure out your bill."], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

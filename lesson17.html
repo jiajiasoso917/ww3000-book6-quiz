@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 17 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 17 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L17 &nbsp;·&nbsp; Questions: 29 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L17";
+const LESSON_NUM = 17;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. The speaker's preliminary remarks captivated us.", "o": ["final", "humorous", "opening", "intriguing"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Katie uses a mobile phone.", "o": ["solar", "transportable", "modern", "versatile"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The beach was covered with debris.", "o": ["litter", "seaweed", "driftwood", "pools"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. A film is being made about Powell's exploits.", "o": ["discoveries", "expeditions", "adventures", "extravagances"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Beware of sharp rocks in the ooze.", "o": ["slime", "sand", "pond", "weeds"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Miguel scoured the neighborhood for the cat.", "o": ["evacuated", "cleaned", "searched", "walked"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The acting in that new sitcom is pathetic.", "o": ["terrible", "marvelous", "mediocre", "inept"], "a": 1},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The onset of the illness was gradual.", "o": ["convalescence", "duration", "ending", "treatment"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. They constructed a miniature fort.", "o": ["colossal", "flimsy", "simple", "crude"], "a": 0},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The news filled Dustin with elation.", "o": ["suspense", "jubilation", "optimism", "despair"], "a": 3},
+{"q": "For items 7-12, find an ANTONYM for each bold word. Adrian salvaged the wrecked ship.", "o": ["recovered", "claimed", "abandoned", "concealed"], "a": 2},
+{"q": "For items 7-12, find an ANTONYM for each bold word. The rain corroded the metal lawn chairs.", "o": ["dirtied", "restored", "battered", "fractured"], "a": 1},
+{"q": "It is against the law to exploit child actors. Exploit means", "o": ["publish false information about.", "take advantage of.", "make an agreement with.", "fire from a job."], "a": 1},
+{"q": "Brooke made a miniature of a birdcage. She made", "o": ["an exact copy of the cage.", "a photograph of the cage.", "a improved version of the cage.", "a tiny copy of the cage."], "a": 3},
+{"q": "Restraints kept the horse from escaping. Restraints refers to", "o": ["horse trainers.", "the ropes that controlled the horse.", "people who work on ranches.", "wooden bars in a fence."], "a": 1},
+{"q": "What could make someone elated?", "o": ["having a flat tire", "eating a bowl of cereal", "taking a brief nap", "winning a big prize"], "a": 3},
+{"q": "Leaving for the airport now will give us some leeway. Leaving now will", "o": ["get us a lower price on the tickets.", "make it possible to get there more quickly.", "give us some extra time to get there.", "give us more room on the freeway."], "a": 2},
+{"q": "Where are you most likely to find a mobile?", "o": ["suspended from a museum ceiling", "stored in a gas station garage", "arranged on a pedestal", "parked in a parking lot"], "a": 0},
+{"q": "Their quest took them to the Mountains of the Moon. A quest is", "o": ["a tour guide.", "a search.", "a secret message.", "a map."], "a": 1},
+{"q": "It was hard to scour the log cabin's floor. To scour is to", "o": ["put something down.", "make something level.", "harm something.", "thoroughly scrub something."], "a": 3},
+{"q": "It takes restraint not to overact on stage. What is restraint?", "o": ["good training", "a good imagination", "self-control", "an awareness of others"], "a": 2},
+{"q": "Which is likely to leave debris behind?", "o": ["a motorboat", "a tornado", "a gentle stream", "a jet plane"], "a": 1},
+{"q": "Which of the following is a common type of corrosion?", "o": ["rust", "rips", "burns", "scratches"], "a": 0},
+{"q": "Which of the following oozes?", "o": ["dry sand", "a falling leaf", "a shower of rain", "ketchup"], "a": 3},
+{"q": "What is one kind of miniature?", "o": ["a train station", "a small portrait", "a diamond", "a grain of salt"], "a": 1},
+{"q": "Exploit all the features of this software. Exploit means", "o": ["call attention to.", "analyze.", "use.", "improve."], "a": 2},
+{"q": "The wet kitten looked pathetic. This means that it", "o": ["appeared to be hungry.", "did not look attractive.", "made us scorn it.", "aroused our pity."], "a": 3},
+{"q": "The right of salvage is the right to", "o": ["keep fierce dogs.", "keep anything rescued from destroyed property.", "tear down damaged property.", "make use of your damaged property."], "a": 1},
+{"q": "Kelly restrained the excited dog. This means that she", "o": ["soothed it.", "ran after it.", "held it back and controlled it.", "trained it to attack."], "a": 2}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

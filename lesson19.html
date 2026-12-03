@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 19 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 19 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L19 &nbsp;·&nbsp; Questions: 34 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L19";
+const LESSON_NUM = 19;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. A massive box blocked the hallway.", "o": ["ancient", "abandoned", "substantial", "awkward"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Jeremy came up with an elaborate plan.", "o": ["original", "realistic", "fanciful", "detailed"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. That horror movie repels all who see it.", "o": ["saddens", "disgusts", "contaminates", "inspires"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The cattle found the breach in the fence.", "o": ["wire", "nest", "gap", "food"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Levi Strauss furnished sturdy pants for gold miners.", "o": ["supplied", "invented", "sold", "made"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. They constructed an unusual stage set.", "o": ["designed", "painted", "assembled", "imagined"], "a": 2},
+{"q": "For items 7-15, find an ANTONYM for each bold word. Monica thinks of nothing but retaliation.", "o": ["competition", "forgiveness", "victory", "sorrow"], "a": 1},
+{"q": "For items 7-15, find an ANTONYM for each bold word. The construction of the library is going slowly.", "o": ["destruction", "abandonment", "conservation", "planning"], "a": 0},
+{"q": "For items 7-15, find an ANTONYM for each bold word. The women strewed flowers along the path.", "o": ["tended", "sprinkled", "planted", "gathered"], "a": 3},
+{"q": "For items 7-15, find an ANTONYM for each bold word. The chairperson was installed at the last meeting.", "o": ["persecuted", "segregated", "removed", "detained"], "a": 2},
+{"q": "For items 7-15, find an ANTONYM for each bold word. This carpet repels stains.", "o": ["inhibits", "absorbs", "conceals", "dissolves"], "a": 1},
+{"q": "For items 7-15, find an ANTONYM for each bold word. A stench filled the back yard.", "o": ["silence", "perfume", "dryness", "racket"], "a": 1},
+{"q": "For items 7-15, find an ANTONYM for each bold word. The sheriff restored the Drake family's TV.", "o": ["preserved", "purchased", "took", "substituted"], "a": 2},
+{"q": "For items 7-15, find an ANTONYM for each bold word. The company breached its contract with the workers.", "o": ["edited", "found", "reinterpreted", "kept"], "a": 3},
+{"q": "For items 7-15, find an ANTONYM for each bold word. That ad is repellent.", "o": ["aggravating", "attractive", "drastic", "unoriginal"], "a": 1},
+{"q": "Her bathing suit was clammy. Clammy means", "o": ["cold and damp.", "too tight.", "worn out.", "flammable."], "a": 0},
+{"q": "Which of the following is likely to have a fragrance?", "o": ["a computer screen", "a skunk", "hot apple pie", "a flimsy chair"], "a": 2},
+{"q": "This 1862 lighthouse is a restoration. This means that it", "o": ["is a small copy of the original.", "is an exact copy of the original.", "was fixed to look as it did originally.", "is now open for tours."], "a": 2},
+{"q": "Why might a camper take a repellent along?", "o": ["to stay warm at night", "to light a fire", "to use as a raincoat", "to keep insects away"], "a": 3},
+{"q": "Which are furnishings?", "o": ["garments", "desks", "sheds", "supplements"], "a": 1},
+{"q": "A place that is in your vicinity is", "o": ["one that you often visit.", "on your usual route.", "nearby.", "in your community."], "a": 2},
+{"q": "What is likely to happen immediately after security is breached in a building?", "o": ["An alarm will go off.", "Business will continue as usual.", "Employees will be required to wear hard hats.", "Visitor passes will be issued."], "a": 0},
+{"q": "The garden restoration took two years. Restoration is the process of", "o": ["carefully planning a design.", "making something look as it first did.", "planting flowers and trees.", "modernizing the design of a garden."], "a": 1},
+{"q": "When you elaborate on a plan, you are", "o": ["working with another person.", "explaining why it won't work.", "contributing to its success.", "giving more details about it."], "a": 3},
+{"q": "The miniature castle is an amazing construction. A construction is", "o": ["a small model of anything.", "something that has been built.", "an unusual site.", "something you enter in a contest."], "a": 1},
+{"q": "Something that is fragrant appeals to", "o": ["your sense of sight.", "your sense of taste.", "your sense of smell.", "all three of these senses."], "a": 2},
+{"q": "Copper wire repels garden slugs. The wire", "o": ["lures them.", "drives them away.", "gives them shelter.", "deceives them."], "a": 1},
+{"q": "To furnish an office, you might", "o": ["go to a real estate office.", "pay a high rent.", "have phone lines put in.", "move in a desk and chair."], "a": 3},
+{"q": "Her back yard is a haven for birds. Haven means", "o": ["place to eat.", "nesting ground.", "sanctuary.", "cage for captive birds."], "a": 2},
+{"q": "Batter is to breach as", "o": ["break is to hit.", "rip is to tear.", "plummet is to stone.", "woe is to catastrophe."], "a": 1},
+{"q": "When you install an automobile muffler, you are", "o": ["putting the muffler on the car.", "comparing prices on mufflers.", "purchasing a muffler.", "taking it out of the car."], "a": 0},
+{"q": "After the attack, the soldiers retaliated by", "o": ["holding up a white flag.", "sending out a spy.", "shooting at the enemy.", "hiding in their camp."], "a": 2},
+{"q": "Be sure the fabric is water repellent. Look for fabric that", "o": ["sheds water.", "can be washed.", "soaks up water.", "does not shrink when it is wet."], "a": 0},
+{"q": "After Gabriel restored the table, it looked", "o": ["as it had when it was first made.", "glossy and new.", "more up-to-date.", "as if it had cost a lot more than he paid."], "a": 0},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>

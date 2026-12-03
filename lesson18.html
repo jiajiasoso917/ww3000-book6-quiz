@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 18 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 18 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L18 &nbsp;·&nbsp; Questions: 27 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L18";
+const LESSON_NUM = 18;
+const QUESTIONS = [
+{"q": "For items 1-7, find a SYNONYM for each bold word. Mark's apology was genuine.", "o": ["pathetic", "sincere", "restrained", "grudging"], "a": 1},
+{"q": "For items 1-7, find a SYNONYM for each bold word. A murmur of dissent rose in the room.", "o": ["approval", "regret", "disagreement", "sympathy"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The games commenced at eleven.", "o": ["ended", "halted", "paused", "began"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. The boss commended them for their good work.", "o": ["praised", "criticized", "esteemed", "dismissed"], "a": 0},
+{"q": "For items 1-7, find a SYNONYM for each bold word. Emma hoaxed us all with her story about the snake.", "o": ["frightened", "impressed", "fooled", "entertained"], "a": 2},
+{"q": "For items 1-7, find a SYNONYM for each bold word. This wheelchair is easy to manipulate.", "o": ["produce", "transport", "assemble", "operate"], "a": 3},
+{"q": "For items 1-7, find a SYNONYM for each bold word. His earnest explanation satisfied his mother.", "o": ["detailed", "tearful", "serious", "regretful"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The visitors were given a cordial welcome.", "o": ["warm", "hostile", "extravagant", "discreet"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. We ended the day in a mood of exhilaration.", "o": ["gloom", "satisfaction", "benevolence", "nostalgia"], "a": 0},
+{"q": "For items 8-13, find an ANTONYM for each bold word. My remarks were met with skepticism.", "o": ["silence", "support", "hostility", "affection"], "a": 1},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The anguish she felt was beyond description.", "o": ["arrogance", "apprehension", "inspiration", "ecstasy"], "a": 3},
+{"q": "For items 8-13, find an ANTONYM for each bold word. Their proposal created controversy.", "o": ["confusion", "predicaments", "harmony", "restrictions"], "a": 2},
+{"q": "For items 8-13, find an ANTONYM for each bold word. The painting was clearly genuine.", "o": ["inept", "original", "fake", "stolen"], "a": 2},
+{"q": "An exhilarating event is one that", "o": ["stuns you.", "surprises you.", "tires you.", "excites you."], "a": 3},
+{"q": "A recount may be needed when", "o": ["someone has written a story.", "votes may have been miscounted.", "a product is returned to the store.", "a bill seems wrong."], "a": 1},
+{"q": "To elicit others' opinions is to", "o": ["draw them out.", "prohibit them.", "compare them.", "pay no attention to them."], "a": 0},
+{"q": "The orphaned girl was commended to the care of her aunt. Commended means", "o": ["recommended.", "grateful.", "given.", "taken."], "a": 2},
+{"q": "A trip abroad is one that", "o": ["involves traveling by boat.", "is taken to another country.", "is taken to another state.", "involves traveling by plane."], "a": 1},
+{"q": "I hadn't expected Shelby to dissent. Dissent means", "o": ["disagree.", "agree.", "take part.", "refuse."], "a": 0},
+{"q": "Which of the following is a hoax?", "o": ["spending your bus fare on a snack", "keeping ten dollars that fell from someone's pocket", "taking the role of a criminal in a play", "exhibiting a monkey's paintings as a human artist's"], "a": 3},
+{"q": "Vanessa is a skeptic on the subject of flying saucers. This means that she", "o": ["will talk about them for hours.", "doubts they exist.", "has created files of data about them.", "has seen one herself."], "a": 1},
+{"q": "Jared is helping only because Maria manipulated him into doing so. This means that she", "o": ["reasoned with him until he agreed to help.", "ordered him to help.", "used unfair means to persuade him to help.", "tracked him down."], "a": 2},
+{"q": "To anguish over something is to", "o": ["carefully think about it.", "intensely long for it.", "apologize for having done it.", "suffer from doubts about it."], "a": 3},
+{"q": "Recount is to tale as", "o": ["sing is to song.", "voter is to election.", "story is to writer.", "replay is to play."], "a": 0},
+{"q": "A controversial issue is one that", "o": ["is important.", "causes heated debates.", "will affect the whole community.", "has the support of the majority."], "a": 1},
+{"q": "The most exhilarating event of our day was", "o": ["relaxing on the beach.", "eating hot dogs from a snack bar.", "surfing on gigantic waves.", "taking a nap under a beach umbrella."], "a": 2},
+{"q": "When Luis gave me a skeptical look, I realized that", "o": ["I had upset him somehow.", "I had my facts all wrong.", "he wasn't interested in my remarks.", "he didn't quite believe me."], "a": 3},
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
