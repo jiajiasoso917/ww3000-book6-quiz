@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 14 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 14 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L14 &nbsp;·&nbsp; Questions: 30 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L14";
+const LESSON_NUM = 14;
+const QUESTIONS = [
+{"q": "For items 1-8, find a SYNONYM for each bold word. You will need your parents' consent.", "o": ["contribution", "permission", "advice", "opinion"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Ms. Fujimoto was a benevolent employer.", "o": ["efficient", "rude", "kind", "grumpy"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. What is the spacecraft's mission?", "o": ["task", "path", "speed", "destination"], "a": 0},
+{"q": "For items 1-8, find a SYNONYM for each bold word. His students esteem Professor Rosnov.", "o": ["degrade", "aggravate", "respect", "baffle"], "a": 2},
+{"q": "For items 1-8, find a SYNONYM for each bold word. We had an opportunity to go to the Grand Canyon.", "o": ["arrangement", "plan", "longing", "chance"], "a": 3},
+{"q": "For items 1-8, find a SYNONYM for each bold word. Dorothea Lange took marvelous photographs.", "o": ["realistic", "splendid", "shocking", "famous"], "a": 1},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The emperor was oblivious to intrigues.", "o": ["schemes", "discomforts", "woes", "problems"], "a": 0},
+{"q": "For items 1-8, find a SYNONYM for each bold word. The Great Plains are extensive.", "o": ["fertile", "arid", "large", "conspicuous"], "a": 2},
+{"q": "For items 9-15, find an ANTONYM for each bold word. Dylan relinquished the trophy.", "o": ["enjoyed", "loathed", "returned", "kept"], "a": 3},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The lecture engrossed them.", "o": ["delighted", "bored", "confused", "inspired"], "a": 1},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The newscaster exaggerated the effects of the storm.", "o": ["understated", "whispered", "concealed", "praised"], "a": 0},
+{"q": "For items 9-15, find an ANTONYM for each bold word. The movie's special effects were fantastic.", "o": ["monstrous", "resourceful", "ordinary", "invaluable"], "a": 2},
+{"q": "For items 9-15, find an ANTONYM for each bold word. Hannah gave discreet replies to the competitor's questions.", "o": ["stern", "taunting", "simple", "unwise"], "a": 3},
+{"q": "For items 9-15, find an ANTONYM for each bold word. Northern tribes vanquished the natives of Britain.", "o": ["enslaved", "freed", "eclipsed", "abandoned"], "a": 1},
+{"q": "For items 9-15, find an ANTONYM for each bold word. They marveled at the Greek ruins.", "o": ["assembled", "sneered", "wondered", "gasped"], "a": 1},
+{"q": "Tyrant is to dictator as", "o": ["country is to border.", "blunder is to error.", "boycott is to business.", "fatigue is to rest."], "a": 1},
+{"q": "The sunset yesterday evening was marvelous. Marvelous means", "o": ["red and orange.", "unremarkable.", "astonishing in its beauty.", "obscured by haze."], "a": 2},
+{"q": "An esteemed writer is one", "o": ["who is invited to a lot of functions.", "whose work is respected.", "who has written a great many books.", "who is often criticized."], "a": 1},
+{"q": "The mission set off for the Arctic. A mission is", "o": ["a type of spacecraft.", "a place built by Spanish priests.", "a group with an important task to perform.", "a group of tourists."], "a": 2},
+{"q": "Kristen's work schedule is left to her discretion. This means that she", "o": ["is trusted to set her own work hours wisely.", "gets her work schedule from her boss.", "leaves the work she can't do to a co-worker.", "sets up a work schedule for a co-worker."], "a": 0},
+{"q": "Which of the following is an exaggeration?", "o": ["I'm hungry enough to eat two slices of pizza.", "Brian knows all there is to know about the moon.", "Amber is very talented.", "The company is likely to go bankrupt."], "a": 1},
+{"q": "Kaitlyn consented to head the team. Consented means", "o": ["refused.", "preferred.", "requested.", "agreed."], "a": 3},
+{"q": "They have extensive plans to remodel. Extensive means that", "o": ["there will be a lot of changes.", "the changes will be very expensive.", "the plans are too extravagant for them.", "the plans were painstakingly made."], "a": 0},
+{"q": "Booth and his allies intrigued against Lincoln. Intrigued means", "o": ["led a campaign.", "plotted.", "ran for office.", "spread cruel gossip."], "a": 1},
+{"q": "The company offers many opportunities. This means that it", "o": ["offers good health insurance.", "provides many comforts, such as a gym and pool.", "provides many chances for people to rise in the company.", "produces a wide range of products."], "a": 2},
+{"q": "The actress Carmen Miranda wore fantastic hats piled high with fruit. Fantastic means", "o": ["attractive.", "complicated.", "hard to believe.", "gigantic."], "a": 2},
+{"q": "An engrossing conversation is one that", "o": ["has your complete attention.", "disgusts you.", "draws a lot of people.", "goes on for a long time."], "a": 0},
+{"q": "To win people's esteem, you should", "o": ["wear expensive clothes.", "hang out with a popular crowd.", "be aware of the newest fads.", "be honorable and trustworthy."], "a": 3},
+{"q": "Which of these would be considered a marvel?", "o": ["a new light switch", "the expanse of a great waterfall", "a napping cat", "a rescheduled meeting"], "a": 1},
+{"q": "Which is most likely to intrigue someone?", "o": ["a film about the mysteries of the pyramids", "an arrogant remark", "a domesticated cow", "a sudden storm"], "a": 0}
+]
+</script>
+<script src="common.js"></script>
+</body>
+</html>
