@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WW3000 Book 6 - Lesson 6 Test</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<h1>WW3000 Book 6 &mdash; Lesson 6 Test</h1>
+<p>Choose the best way to complete each sentence or answer each question.</p>
+
+<div id="start">
+  <label>Name 姓名 <input id="studentName" placeholder="Your name"></label>
+  <label>Class 班级 <input id="studentClass" placeholder="Your class"></label>
+  <p>Lesson: L6 &nbsp;·&nbsp; Questions: 34 &nbsp;·&nbsp; You get exactly one retry.</p>
+  <button onclick="startQuiz()">Start 开始做题</button>
+</div>
+
+<div id="quiz" class="hidden">
+  <div id="questions"></div>
+  <button onclick="submitQuiz()">Submit 交卷</button>
+</div>
+
+<div id="result" class="hidden">
+  <h2 id="scoreLine"></h2>
+  <p id="copyLine"></p>
+  <button onclick="copyScore()">Copy score 复制成绩</button>
+  <span id="retryArea"></span>
+  <h2>Answer review 答案回顾</h2>
+  <div id="review"></div>
+</div>
+
+<script>
+const LESSON_ID = "L6";
+const LESSON_NUM = 6;
+const QUESTIONS = [
+{"q": "For items 1-6, find a SYNONYM for each bold word. The shop sells only the most expensive apparel.", "o": ["equipment", "supplies", "clothing", "furniture"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. As the rain let up, the sun emerged.", "o": ["blurred", "appeared", "set", "disappeared"], "a": 1},
+{"q": "For items 1-6, find a SYNONYM for each bold word. What is the function of that machine?", "o": ["purpose", "origin", "cost", "speed"], "a": 0},
+{"q": "For items 1-6, find a SYNONYM for each bold word. Everyone was in favor of Jordan's motion.", "o": ["signal", "activity", "proposal", "election"], "a": 2},
+{"q": "For items 1-6, find a SYNONYM for each bold word. This chemical inhibits the growth of mold.", "o": ["feeds", "allows", "encourages", "discourages"], "a": 3},
+{"q": "For items 1-6, find a SYNONYM for each bold word. The snow dissolved in the sunlight.", "o": ["glittered", "darkened", "froze", "melted"], "a": 3},
+{"q": "For items 7-13, find an ANTONYM for each bold word. The squirrel was motionless on the branch.", "o": ["sitting", "scampering", "unmoving", "sleeping"], "a": 1},
+{"q": "For items 7-13, find an ANTONYM for each bold word. Domesticated elephants are common in India.", "o": ["trained", "loyal", "wild", "meek"], "a": 2},
+{"q": "For items 7-13, find an ANTONYM for each bold word. The rain was continuous during March.", "o": ["unceasing", "steady", "welcome", "irregular"], "a": 3},
+{"q": "For items 7-13, find an ANTONYM for each bold word. This jacket sheds water.", "o": ["discards", "absorbs", "defies", "oozes"], "a": 1},
+{"q": "For items 7-13, find an ANTONYM for each bold word. A minute diamond was set in the ring.", "o": ["gigantic", "dull", "ordinary", "rough"], "a": 0},
+{"q": "For items 7-13, find an ANTONYM for each bold word. Matthew is inhibited in new situations.", "o": ["forgetful", "remote", "confident", "desperate"], "a": 2},
+{"q": "For items 7-13, find an ANTONYM for each bold word. The value of this painting has appreciated.", "o": ["increased", "retained", "transformed", "declined"], "a": 3},
+{"q": "To hatch a plan is to", "o": ["oppose it.", "come up with it.", "examine it.", "criticize it."], "a": 1},
+{"q": "Which of the following is a fiber?", "o": ["glue", "fish scales", "silk", "flower petals"], "a": 2},
+{"q": "What can a transfer be used for?", "o": ["to keep track of the time", "to book a seat on an airplane", "to get into a museum", "to change from one bus to another"], "a": 3},
+{"q": "That bench can function as a storage unit. This means that", "o": ["it has more than one use.", "you should not sit on it.", "it can only be used for storage.", "it is part of a two-piece set."], "a": 0},
+{"q": "Erica motioned to us to come in. Motioned means", "o": ["whispered.", "said in a loud voice.", "gave a hand signal.", "permitted."], "a": 2},
+{"q": "Which of the following might be shed on something?", "o": ["liquid", "light", "clouds", "gases"], "a": 1},
+{"q": "Austin asked his company for a transfer to Oregon. He requested", "o": ["a new job there.", "a special phone line.", "a shipping order.", "a plane ticket."], "a": 0},
+{"q": "What might someone do with a hatch?", "o": ["cook it", "live under it", "climb through it", "feed animals with it"], "a": 2},
+{"q": "Humans have fibers in their", "o": ["bones.", "muscles.", "fingernails.", "blood."], "a": 1},
+{"q": "To dissolve a company is to", "o": ["break it up and shut it down.", "fund it.", "reorganize it.", "start it up."], "a": 0},
+{"q": "To shed tears is to", "o": ["conquer tears.", "make fun of crying.", "hold back tears.", "let tears flow."], "a": 3},
+{"q": "Native Americans domesticated corn. This means that they", "o": ["used corn in many dishes.", "exported corn to all parts of the Americas.", "discovered that wild corn was edible.", "turned wild corn into a cultivated plant."], "a": 3},
+{"q": "Lindsay appreciates good Mexican food. This means that she", "o": ["knows how to cook it.", "introduces other people to it.", "takes pleasure in its excellence.", "collects Mexican recipes."], "a": 2},
+{"q": "The mummy was sheathed in linen. This means that it", "o": ["was dressed in elegant attire.", "was given a protective linen wrapper.", "was perfumed by linen.", "was soaked in a linen liquid."], "a": 1},
+{"q": "We saw motion in the bushes. This means that", "o": ["the bushes stirred.", "the seasons were changing.", "we watched their growth over time.", "the bushes were wet from the rain."], "a": 0},
+{"q": "A college function might be", "o": ["a required math class.", "the person who heads the college.", "a formal banquet for professors.", "the college newspaper."], "a": 2},
+{"q": "A student is likely to transfer after", "o": ["studying all night for a test.", "getting a poor grade in one subject.", "passing notes in class.", "moving into a new school district."], "a": 3},
+{"q": "People shed skin cells. This means that people", "o": ["are always growing new cells.", "cast off dry skin cells.", "cannot live without skin cells.", "damage their skin cells."], "a": 1},
+{"q": "Which of the following is true about fiber in foods?", "o": ["It helps one's muscles grow weaker.", "It is always thin and threadlike.", "It is not digested.", "It is bad for our bodies."], "a": 2},
+{"q": "Which of the following is hatched?", "o": ["a cottage", "a puppy", "a ship", "a duckling"], "a": 3},
+{"q": "Shocking facts about the war are emerging. Emerging means", "o": ["becoming known.", "entertaining.", "puzzling.", "disturbing."], "a": 0}
+];
+</script>
+<script src="common.js"></script>
+</body>
+</html>
